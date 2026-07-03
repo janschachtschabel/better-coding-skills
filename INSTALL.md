@@ -1,0 +1,121 @@
+# Install
+
+Each skill is a folder with a `SKILL.md`. Drop the folders into the directory
+your agent scans. Per-project (committed, shared with the team) or global
+(all coding sessions on the machine).
+
+## Automated (covers Claude Code, Codex, Cursor, Windsurf)
+
+```bash
+./install.sh              # global          (macOS/Linux/Git Bash)
+./install.sh --project    # current project
+```
+
+```powershell
+.\install.ps1             # global          (Windows PowerShell)
+.\install.ps1 -Project    # current project
+```
+
+Both install into `.claude/skills` + `.agents/skills`; together those are read
+by all four tools. Restart the tool afterwards.
+
+## Claude Code
+
+```bash
+# per project
+mkdir -p .claude/skills && cp -r skills/* .claude/skills/
+# global
+mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
+```
+
+Auto-triggers on matching tasks; or invoke explicitly, e.g. `/better-coding-plan`.
+First-time creation of the top-level skills dir needs a Claude Code restart.
+
+## OpenAI Codex CLI (v0.76.0+)
+
+```bash
+# per project (highest priority)
+mkdir -p .agents/skills && cp -r skills/* .agents/skills/
+# global
+mkdir -p ~/.agents/skills && cp -r skills/* ~/.agents/skills/
+```
+
+Codex invokes implicitly when a prompt matches the description.
+
+## Cursor
+
+```bash
+# per project
+mkdir -p .cursor/skills && cp -r skills/* .cursor/skills/
+# global
+mkdir -p ~/.cursor/skills && cp -r skills/* ~/.cursor/skills/
+```
+
+Cursor also natively reads `.agents/skills/`, `~/.agents/skills/`, and (for
+backwards compatibility) `.claude/skills/` — if you used the install script,
+no extra copy is needed. Invoke via `/` in Agent chat, or automatically.
+
+## Windsurf (Cascade)
+
+```bash
+# per project
+mkdir -p .windsurf/skills && cp -r skills/* .windsurf/skills/
+# global
+mkdir -p ~/.codeium/windsurf/skills && cp -r skills/* ~/.codeium/windsurf/skills/
+```
+
+Windsurf also natively reads `.agents/skills/` and `~/.agents/skills/` (and
+`.claude/skills/` when Claude-config reading is enabled) — if you used the
+install script, no extra copy is needed. Invoke via `@skill-name` mention, or
+automatically. Slash commands are reserved for Windsurf Workflows, not skills.
+
+## Other agents
+
+The format is the open Agent Skills standard — consult the agent's docs for
+its skills directory. `name` and `description` work everywhere; unrecognized
+frontmatter fields are safely ignored.
+
+## Verify a skill loads
+
+- **Claude Code:** run `/help` and confirm the `better-coding-*` commands appear.
+- **Codex:** run `/skills` or type `$` — the skills should be listed.
+- **Cursor:** type `/` in Agent chat and search for `better-coding`.
+- **Windsurf:** type `@better-coding` — the skills should be offered.
+- **All tools:** give a matching prompt ("plan a new feature") and look for the
+  activation line (the line starting with `▸` and the skill name).
+
+## Update
+
+`git pull` (if tracked as a repo) or replace the skill folders. Changes to
+`SKILL.md` are picked up within the session on Claude Code.
+
+## Priority
+
+Your `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` override skills. Project-level
+skills override global ones of the same name.
+
+## Uninstall
+
+Remove the skill folders from your agent's skills directory:
+
+```bash
+# Claude Code per project
+rm -rf .claude/skills/better-coding-*
+# Claude Code global
+rm -rf ~/.claude/skills/better-coding-*
+# Codex per project
+rm -rf .agents/skills/better-coding-*
+# Codex global
+rm -rf ~/.agents/skills/better-coding-*
+# Cursor
+rm -rf .cursor/skills/better-coding-* ~/.cursor/skills/better-coding-*
+# Windsurf
+rm -rf .windsurf/skills/better-coding-* ~/.codeium/windsurf/skills/better-coding-*
+```
+
+## Duplicate listings
+
+Cursor and Windsurf read several skill directories at once. If a tool shows a
+skill twice (e.g. from both `.claude/skills/` and `.agents/skills/`), delete
+the copy in one of the two directories — the tools do not merge same-name
+skills.
