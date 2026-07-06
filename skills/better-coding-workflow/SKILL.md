@@ -2,7 +2,7 @@
 name: better-coding-workflow
 description: "Write, change, refactor, or extend code with engineering discipline — the default skill for ALL implementation work in any language. MUST be used whenever code is written or modified: implementing a feature, fixing a bug, refactoring, extending a file, or executing an approved plan — even when the user does not say clean code or tests. Enforces think-before-coding, smallest-change-first, proactive modularization, reuse over duplication, TDD with evidence, error handling, secrets hygiene, scope control, context management, and clean git history. Trigger: /better-coding-workflow"
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
   license: Apache-2.0
 ---
 

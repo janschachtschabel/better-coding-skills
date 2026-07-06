@@ -4,6 +4,45 @@ All notable changes to this skill set are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [2.6.0] — 2026-07-03
+
+### Added
+
+- **New skill: `better-coding-start`** — the session boot skill. Addresses the
+  core weakness that skills only help if the agent actually follows the whole
+  process: a capable agent uses one skill, then drifts back to ad-hoc behaviour
+  as skill bodies scroll out of the context window. `start` runs once per
+  engagement and (1) loads the full phase-by-phase operating procedure and the
+  ten-skill map, (2) establishes the **re-invocation discipline** as a named
+  rule — skills unload in long sessions, so re-invoke the owning skill before
+  each work package (generalizing plan's per-package "step 0"), and (3) —
+  the durability mechanism — installs a compact `## Coding workflow` block into
+  `CLAUDE.md`/`AGENTS.md` **after showing it and asking for confirmation**,
+  because the instruction file is the only layer the harness re-injects after a
+  skill body has scrolled away. Hands off to `/better-coding-orient` for the
+  first task.
+
+- **Meta-skill separation of concerns** made explicit across the three:
+  `help` is human-facing (Q&A), `start` is agent-facing session setup (writes
+  the durable workflow block), `orient` is per-task routing (writes the
+  stack/commands block). `orient` and `help` updated to reference `start` and
+  to note that the two constitution blocks coexist as separate sections.
+
+### Skill count: 9 → 10
+
+- README (EN + DE), install matrix, and the `help` skill's map updated to ten
+  skills with `start` as the session-boot entry point.
+
+### Note on limits
+
+`start` reinforces the workflow via the constitution but does not *enforce* it —
+text can still be ignored under long-context drift. The durable guarantee, if
+wanted, is a Claude Code hook that re-loads the relevant skill before certain
+actions; that is harness-specific and intentionally left out of the portable
+set. Documented as an optional escalation.
+
+---
+
 ## [2.5.1] — 2026-07-03
 
 Documentation-only release (no skill changes).

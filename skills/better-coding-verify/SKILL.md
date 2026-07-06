@@ -2,7 +2,7 @@
 name: better-coding-verify
 description: "Verify completion claims with fresh evidence before saying done, fixed, passing, or ready to merge — the evidence gate for every task. MUST be used before claiming any work is complete, before committing, pushing, creating a PR, or moving to the next task — even if the user does not ask for verification. Enforces the Gate Function: identify the proving command, run it, read the full output, then claim with evidence attached. Also finishes the branch: merge, PR, keep, or discard. Trigger: /better-coding-verify"
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
   license: Apache-2.0
 ---
 

@@ -3,7 +3,7 @@
 > 🇬🇧 English version: [README.md](README.md) · Vollständige Referenz:
 > [WORKFLOW.md](WORKFLOW.md) · Versionshistorie: [CHANGELOG.md](CHANGELOG.md)
 
-Ein Set aus 9 komponierbaren `SKILL.md`-Dateien, die einem Coding-Agenten
+Ein Set aus 10 komponierbaren `SKILL.md`-Dateien, die einem Coding-Agenten
 (Claude Code, OpenAI Codex, Cursor, Windsurf und jedem Agenten, der das offene
 [Agent-Skills-Format](https://agentskills.io) liest) einen disziplinierten,
 wiederholbaren Prozess für die tägliche Softwareentwicklung geben.
@@ -19,6 +19,7 @@ vorbeimogeln kann.
 ## Der Workflow
 
 ```
+Session-Start → /better-coding-start  (Boot: Workflow laden + in Constitution verankern)
 jede Aufgabe → /better-coding-orient  (Routing + Steering)
                     │
      ┌──────────────┼────────────────┐
@@ -37,10 +38,11 @@ jede Aufgabe → /better-coding-orient  (Routing + Steering)
  wenn etwas kaputt geht: /better-coding-debug
 ```
 
-## Die 9 Skills
+## Die 10 Skills
 
 | Skill | Wann | Ändert Code? |
 |-------|------|--------------|
+| `/better-coding-start` | Einmal pro Session — bootet den Workflow, etabliert die Re-Invoke-Disziplin, verankert einen dauerhaften Workflow-Block in `CLAUDE.md`/`AGENTS.md` | Nein (Constitution nach Rückfrage) |
 | `/better-coding-orient` | Jede neue, noch nicht dimensionierte Aufgabe — routet zum richtigen Prozesslevel, erkundet fremde Codebases, bootstrappt Projektregeln | Nein |
 | `/better-coding-plan` | Nicht-triviale Features/Refactorings — Spec, Design, Task-Zerlegung | Nein (nur Doku) |
 | `/better-coding-workflow` | Jede Implementierung — die Engineering-Disziplin beim Schreiben von Code | Ja |
@@ -186,11 +188,16 @@ fertig?" selbst zum richtigen Skill greift — ohne explizite Commands.
 **Bewusst verkettet** für größere Arbeit:
 
 ```
+Session-Boot: start (einmal) → orient → …
 Feature:      orient → plan → (Freigabe) → workflow [+frontend] → review → verify
 Bug:          debug → workflow (Fix) → review → verify
 Health-Check: audit → plan (Roadmap-Punkte) → workflow → review → verify
 Trivial-Fix:  orient („skipping planning — trivial change") → workflow
 ```
+
+**Workflow booten:** `/better-coding-start` einmal pro Session aufrufen — lädt
+den ganzen Prozess ins Arbeitsgedächtnis und verankert ihn dauerhaft in der
+Constitution (gegen das Entladen in langen Sessions). Danach übernimmt orient.
 
 **Übersicht im Tool:** `/better-coding-help` (bzw. `$`/`@`-Mention) erklärt
 das Set, die Ketten und die Bedienung direkt in der Session.

@@ -2,7 +2,7 @@
 name: better-coding-orient
 description: "Route every new or not-yet-scoped coding task to the right process level — the entry point when work arrives that has no route yet. MUST be used when a feature request, bug report, refactor, or vague task arrives and no task size has been assessed, or when a new/unfamiliar codebase must be understood before changing it — even if the user does not say orient or plan. Assesses task size (trivial/small/medium/large), picks the skill chain, bootstraps a project constitution (CLAUDE.md/AGENTS.md) on first run, and cross-checks existing spec/plan/tasks artifacts. Routes and hands off; does not plan or code itself. If the task arrives already clearly scoped — a named one-line fix, a concrete failing test — the matching skill may run directly without this router. Trigger: /better-coding-orient"
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
   license: Apache-2.0
 ---
 
@@ -120,7 +120,11 @@ Run the steering setup if:
 - No `CLAUDE.md`, `AGENTS.md`, or `constitution.md` exists, OR
 - The user explicitly asks to set up project conventions.
 
-Skip silently if a constitution already exists — read it and proceed.
+Skip silently if a constitution already exists — read it and proceed. This
+skill writes the stack/commands/conventions block; the `## Coding workflow`
+block is owned by `/better-coding-start`. If both run, they coexist as separate
+sections — do not duplicate. For a full session boot (workflow map + durable
+re-invocation rule), that is `/better-coding-start`, run once before routing.
 
 ### Steps
 

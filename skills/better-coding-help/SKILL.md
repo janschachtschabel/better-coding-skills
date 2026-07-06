@@ -1,8 +1,8 @@
 ---
 name: better-coding-help
-description: "Explain the better-coding skill set: what a good coding workflow looks like, which of the nine skills fits which task, how they chain together, and how to invoke them manually in Claude Code or Codex. Use when the user asks how these coding skills work, which skill to use for a task, how to call, install, or update them, or wants an overview of the recommended workflow. Informational only — it explains and hands off; for actual coding work start with /better-coding-orient. Trigger: /better-coding-help"
+description: "Explain the better-coding skill set: what a good coding workflow looks like, which of the ten skills fits which task, how they chain together, and how to invoke them manually in Claude Code, Codex, Cursor, or Windsurf. Use when the user asks how these coding skills work, which skill to use for a task, how to call, install, or update them, or wants an overview of the recommended workflow. Informational only — it explains and hands off; to set the workflow up for the agent use /better-coding-start, and for actual coding work start with /better-coding-orient. Trigger: /better-coding-help"
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
   license: Apache-2.0
 ---
 
@@ -24,6 +24,7 @@ what was asked — don't dump this entire document unprompted.
 ## The workflow in one picture
 
 ```
+session start → /better-coding-start  (boot: load workflow + persist to constitution)
 any task → /better-coding-orient  (route + steering)
               │
    ┌──────────┼──────────────┐
@@ -45,10 +46,11 @@ when something breaks at any point: /better-coding-debug
 Each phase produces an artifact that constrains the next; rigor scales with
 task size. That is what separates reliable agentic coding from vibe coding.
 
-## The nine skills
+## The ten skills
 
 | Skill | When | Modifies code? |
 |-------|------|----------------|
+| `/better-coding-start` | Once per session — boots the workflow, installs the durable constitution block | No (writes constitution after confirm) |
 | `/better-coding-orient` | Every new, not-yet-scoped task — routes to the right process level, bootstraps project rules | No |
 | `/better-coding-plan` | Non-trivial features/refactors — spec, design, task breakdown | No (docs only) |
 | `/better-coding-workflow` | All implementation — the engineering discipline while writing code | Yes |

@@ -2,7 +2,7 @@
 
 > 🇩🇪 Deutsche Version: [README.de.md](README.de.md)
 
-A set of 9 composable `SKILL.md` files that give a coding agent (Claude Code,
+A set of 10 composable `SKILL.md` files that give a coding agent (Claude Code,
 OpenAI Codex, Cursor, Windsurf, and any agent reading the open
 [Agent Skills](https://agentskills.io) format) a disciplined, repeatable
 process for the everyday work of software development.
@@ -63,15 +63,16 @@ multi-maintainer work.
 
 ---
 
-## The 9 skills
+## The 10 skills
 
 ### Group A — Orchestration & Continuity
 
 | Skill | Phase | What it does | Modifies code? |
 |-------|-------|--------------|----------------|
+| `/better-coding-start` | Session boot | Run once per engagement. Loads the whole workflow into working memory, establishes the re-invocation discipline (skills unload in long sessions — re-invoke before each work package), and installs a durable `## Coding workflow` block into `CLAUDE.md`/`AGENTS.md` after confirmation. Hands off to orient. | No (writes constitution after confirm) |
 | `/better-coding-orient` | Phase 0 — Routing + Steering | Entry point for every task. Assesses task size (trivial/small/medium/large), routes to the right process level, bootstraps a project constitution on first run, and runs cross-artifact analysis when spec/plan/tasks exist. | No (writes constitution only) |
 | `/better-coding-verify` | Phase 6 — Verify + Finish | The evidence gate. Enforces "no completion claim without fresh verification evidence" — run the command, read the output, then claim. Also handles branch finishing: merge, PR, keep, or discard. | No (runs commands, finishes branch) |
-| `/better-coding-help` | Meta — any time | The map of the set. Explains the workflow, the skills, their chains, and manual invocation per agent. Informational only; hands off to `/better-coding-orient` for real work. | No |
+| `/better-coding-help` | Meta — any time | The map of the set, for the human. Explains the workflow, the skills, their chains, and manual invocation per agent. Informational only; hands off to `/better-coding-orient` for real work. | No |
 
 ### Group B — SDD Core Cycle
 
@@ -318,7 +319,7 @@ layer tooling cannot cover.
 
 The mature community setup is BMAD + SpecKit for planning, GSD + Superpowers
 for execution discipline. This set covers the same ground in a single, portable,
-dependency-free package — 8 `SKILL.md` files that work with any agent supporting
+dependency-free package — 10 `SKILL.md` files that work with any agent supporting
 the open skills format.
 
 ---
@@ -331,7 +332,11 @@ better-coding-skills/
 ├── INSTALL.md                (condensed install reference)
 ├── CHANGELOG.md              (version history)
 ├── WORKFLOW.md               (full workflow reference — all phases, steps, guardrails)
+├── README.de.md             (German version)
+├── install.sh / install.ps1 (automated installers)
 └── skills/
+    ├── better-coding-start/
+    │   └── SKILL.md
     ├── better-coding-orient/
     │   └── SKILL.md
     ├── better-coding-plan/
