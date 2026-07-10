@@ -2,7 +2,7 @@
 name: better-coding-review
 description: "Review code, diffs, and pull requests for bugs, security issues, and maintainability problems before merge — read-only, any language, any repo. MUST be used whenever code is reviewed, a diff or PR is checked, or pre-merge quality is in question — even if the user does not explicitly say review. Two-stage (spec compliance first, then code quality), three-pass, severity-tagged (CRITICAL/MAJOR/MINOR/NIT); every finding reported as file:line + problem + why + fix, verified against source. Reports only, never modifies files. Not for whole-repo health checks — that is the audit skill. Trigger: /better-coding-review"
 metadata:
-  version: "2.6.0"
+  version: "2.12.0"
   license: Apache-2.0
 ---
 
@@ -45,7 +45,9 @@ maintainability problems. Static, read-only analysis.
 **Out of scope — say so honestly rather than pretending coverage:**
 
 * Writing code or applying fixes. This skill only *reports*. If the user then
-  wants fixes, switch to the `better-coding-workflow` skill.
+  wants fixes, switch to the `better-coding-workflow` skill — its "Responding
+  to review feedback" section governs how to act on these findings (verify each
+  against source, push back when wrong, no performative agreement).
 * Style a formatter/linter already owns. Do not block on formatting a linter
   auto-fixes; instead flag the linter *not being configured*.
 * Rewriting the author's correct-but-different approach into your preferred one

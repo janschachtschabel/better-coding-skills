@@ -2,7 +2,7 @@
 name: better-coding-orient
 description: "Route every new or not-yet-scoped coding task to the right process level — the entry point when work arrives that has no route yet. MUST be used when a feature request, bug report, refactor, or vague task arrives and no task size has been assessed, or when a new/unfamiliar codebase must be understood before changing it — even if the user does not say orient or plan. Assesses task size (trivial/small/medium/large), picks the skill chain, bootstraps a project constitution (CLAUDE.md/AGENTS.md) on first run, and cross-checks existing spec/plan/tasks artifacts. Routes and hands off; does not plan or code itself. If the task arrives already clearly scoped — a named one-line fix, a concrete failing test — the matching skill may run directly without this router. Trigger: /better-coding-orient"
 metadata:
-  version: "2.6.0"
+  version: "2.12.0"
   license: Apache-2.0
 ---
 
@@ -91,9 +91,17 @@ Then invoke the first skill in the chain (or proceed directly to
 When the task lands in an unfamiliar or legacy area, explore before routing
 onward — reading is cheaper than rework:
 
+- **Read in this order** (recon before deep reading): the package manifest
+  (`package.json`/`pyproject.toml`/`go.mod`/…), framework config, the main
+  entry point, the top-level directory structure (2 levels), then
+  `.env.example` and CI workflows for run/deploy clues. Only dive deep where
+  this recon is ambiguous.
 - **Explore first, write nothing.** Answer "how does X work here?" as if
   asking a colleague: read the relevant files and summarize. No code changes
   during exploration — research and implementation stay strictly separate.
+- **Trust code over config.** When a config signal and the actual code
+  conflict, believe the code. Flag what you cannot determine ("could not
+  determine the test command") rather than inventing an answer.
 - **Follow the pattern.** Find one similar existing implementation and read it
   completely; new code imitates its structure, conventions, and libraries
   rather than starting from scratch.
@@ -124,7 +132,8 @@ Skip silently if a constitution already exists — read it and proceed. This
 skill writes the stack/commands/conventions block; the `## Coding workflow`
 block is owned by `/better-coding-start`. If both run, they coexist as separate
 sections — do not duplicate. For a full session boot (workflow map + durable
-re-invocation rule), that is `/better-coding-start`, run once before routing.
+re-invocation rule), that is `/better-coding-start`, run once before routing —
+it may also invoke this Part 2 when the user asks for project info during boot.
 
 ### Steps
 
@@ -137,7 +146,9 @@ re-invocation rule), that is `/better-coding-start`, run once before routing.
    questions, not one at a time.
 
 3. **Write the constitution** — create or update `CLAUDE.md` (Claude Code)
-   and/or `AGENTS.md` (Codex) with:
+   and/or `AGENTS.md` (Codex). If one already exists, **enhance it, don't
+   replace it** — preserve the team's existing rules and mark what you add.
+   Structure it with:
 
 ```markdown
 # Project: [name]
@@ -187,6 +198,15 @@ re-invocation rule), that is `/better-coding-start`, run once before routing.
 - **No rules that reference inaccessible information.** If the rule depends on
   data the agent cannot access (other sessions, external systems, future
   state), it will be ignored and erodes trust in all other rules.
+- **Earn-its-place test.** For each line ask: *would removing this cause the
+  agent to make a mistake?* If not, cut it. Include what the agent can't infer
+  from the code (non-obvious commands, project-specific conventions, gotchas);
+  exclude what it can (standard language idioms, "write clean code",
+  file-by-file descriptions). A bloated constitution gets half-ignored.
+- **Emphasis and pruning.** Use IMPORTANT / YOU MUST sparingly on the rules
+  that adherence keeps slipping on. If the agent keeps violating a rule that is
+  present, the file is likely too long and the rule is lost in the noise —
+  prune, don't add.
 
 ---
 

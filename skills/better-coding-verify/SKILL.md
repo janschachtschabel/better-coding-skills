@@ -2,7 +2,7 @@
 name: better-coding-verify
 description: "Verify completion claims with fresh evidence before saying done, fixed, passing, or ready to merge — the evidence gate for every task. MUST be used before claiming any work is complete, before committing, pushing, creating a PR, or moving to the next task — even if the user does not ask for verification. Enforces the Gate Function: identify the proving command, run it, read the full output, then claim with evidence attached. Also finishes the branch: merge, PR, keep, or discard. Trigger: /better-coding-verify"
 metadata:
-  version: "2.6.0"
+  version: "2.12.0"
   license: Apache-2.0
 ---
 
@@ -74,6 +74,7 @@ Skip any step = lying, not verifying
 | "Requirements met" | Line-by-line checklist vs spec | Tests passing |
 | "Type check passes" | Type checker output: 0 errors | Build succeeding |
 | "No regressions" | Full suite run: 0 new failures | New tests only |
+| "Feature works end-to-end" | Ran the actual app and observed correct behaviour (CLI output / driven UI / browser screenshot) | Unit tests passing |
 | "Performance unchanged" | Benchmark/timing output before vs after | "Feels fast enough" |
 | "Security scan clean" | Scanner output: 0 new findings | Scan not run |
 | "Docs in sync" | Docs updated in the same change (diff) | "Will update later" |
@@ -138,6 +139,13 @@ Use the strongest available verification for each claim:
 
 If tests are impossible in this context, state the reason explicitly and give
 an alternative means of verification. Do not silently skip verification.
+
+**Passing unit tests are not proof the feature works.** A capable agent makes
+changes and never confirms the feature works end-to-end. For anything
+user-facing or integrated, verify by running the actual application — drive the
+UI (or screenshot it and compare to the intended design), hit the real
+endpoint, or run the real CLI command — not only the test suite. Show the
+observed behaviour as evidence.
 
 ---
 
@@ -253,6 +261,9 @@ After verification and branch finishing:
   evidence. Invoke `/better-coding-debug` if the failure is a bug.
 - If **requirements unmet** → state which requirements are not yet verified.
   Do not claim partial completion as full completion.
+- If **more packages remain in the plan** → the next package starts with its
+  step 0: re-invoke `/better-coding-workflow` (+ `/better-coding-frontend` for
+  UI) before any code — do not assume it is still loaded.
 - After **merge/PR** → task chain complete. The next task starts fresh with
   `/better-coding-orient`.
 

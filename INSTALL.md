@@ -4,7 +4,26 @@ Each skill is a folder with a `SKILL.md`. Drop the folders into the directory
 your agent scans. Per-project (committed, shared with the team) or global
 (all coding sessions on the machine).
 
+**Step-by-step guides per tool** (install → verify → first boot →
+troubleshooting):
+[Claude Code](docs/install/claude-code.md) ·
+[OpenAI Codex](docs/install/openai-codex.md) ·
+[Windsurf/Devin](docs/install/windsurf.md) ·
+[Cursor](docs/install/cursor.md)
+
 ## Automated (covers Claude Code, Codex, Cursor, Windsurf)
+
+**One file, any OS** (Linux/macOS/Windows, Python 3.8+) — interactive, or
+non-interactive with flags:
+
+```bash
+python install.py                       # interactive (scope + targets)
+python install.py --yes                 # global, standard targets
+python install.py --project --yes       # current project
+python install.py --targets all --yes   # also fill Windsurf/Cursor native dirs
+```
+
+No Python? Use the shell-native scripts instead:
 
 ```bash
 ./install.sh              # global          (macOS/Linux/Git Bash)
@@ -16,8 +35,8 @@ your agent scans. Per-project (committed, shared with the team) or global
 .\install.ps1 -Project    # current project
 ```
 
-Both install into `.claude/skills` + `.agents/skills`; together those are read
-by all four tools. Restart the tool afterwards.
+All installers fill `.claude/skills` + `.agents/skills`; together those are
+read by all four tools. Restart the tool afterwards.
 
 ## Claude Code
 
@@ -112,6 +131,16 @@ rm -rf .cursor/skills/better-coding-* ~/.cursor/skills/better-coding-*
 # Windsurf
 rm -rf .windsurf/skills/better-coding-* ~/.codeium/windsurf/skills/better-coding-*
 ```
+
+## Optional: hard re-invocation gate (Claude Code only)
+
+The set keeps the "re-invoke /better-coding-workflow before each coding
+package" rule advisory (skill text + the constitution block that
+/better-coding-start writes). If you want deterministic enforcement, Claude
+Code hooks can provide it — e.g. a UserPromptSubmit hook that appends a
+reminder when a prompt looks like implementation work. Hooks are
+harness-specific and deliberately not part of the portable set; see the Claude
+Code hooks documentation.
 
 ## Duplicate listings
 

@@ -2,7 +2,7 @@
 name: better-coding-plan
 description: "Plan, design, and spec any non-trivial feature, refactor, or system change before code is written. MUST be used when planning a feature, designing an architecture, evaluating approaches, breaking down complex work, or creating a spec — even if the user does not explicitly say plan. Runs Socratic clarification, 2-3 approach exploration, architecture design, bite-sized task breakdown with TDD steps, and a verification plan; produces a design document plus a dependency-ordered task list for implementation. Writes documents only, never production code. Trigger: /better-coding-plan"
 metadata:
-  version: "2.6.0"
+  version: "2.12.0"
   license: Apache-2.0
 ---
 
@@ -54,11 +54,8 @@ into separate plans — each must produce working, testable software on its own.
 
 ## The pipeline
 
-```
-Clarify → Explore approaches → Design → Break down tasks → Define verification
-```
-
-Each phase produces an artifact that constrains the next. Do not skip phases
+Clarify → Explore approaches → Design → Break down tasks → Define
+verification. Each phase's artifact constrains the next; do not skip phases
 for medium/large tasks — skipping creates the ambiguity that leads to rework.
 
 ---
@@ -143,11 +140,8 @@ needed, no speculative infrastructure), and testability.
 ### Recommend
 
 State a recommendation with reasoning ("Recommend B: reuses the existing X
-pattern, no new dependencies; A misses [edge case]; C is over-engineered") —
-but the human chooses.
-
-For small tasks with only one sensible approach, state it and move on — don't
-manufacture alternatives to pad the process.
+pattern; A misses [edge case]; C is over-engineered") — but the human chooses.
+For small tasks with only one sensible approach, state it and move on.
 
 ---
 
@@ -339,7 +333,14 @@ every phase/work package in the task list is therefore an explicit skill
 invocation — **step 0: invoke `/better-coding-workflow`**, plus
 `/better-coding-frontend` when the package touches UI. This refreshes the
 engineering rules in context before each package starts, not only once at the
-beginning of the whole plan. Write it into the task list literally.
+beginning of the whole plan. Write it into the task list literally, as the
+first line of every phase, e.g.:
+
+```
+Phase 2 — core logic
+Step 0: invoke /better-coding-workflow   (skills unload — reload before coding)
+Task 4: ...
+```
 
 ### TDD baked in
 
@@ -476,10 +477,8 @@ just the code.
 | Anti-pattern | Why it's harmful |
 |---|---|
 | Jumping to code on a vague request | The #1 source of rework. Clarify first. |
-| Single approach without alternatives | Premature commitment; the first idea is rarely best. |
 | Tasks with placeholders ("TBD", "add logic") | Defers decisions to implementation; creates ambiguity. |
 | Tasks that are 30+ minutes of work | Too large to implement reliably; context degrades. Split. |
-| No verification plan | "We'll know it works" is not verification. Define the test. |
 | Skipping the constitution check | Violates project conventions; creates integration friction. |
 | Not waiting for approval | The plan is a contract; unilateral changes break trust. |
 | Over-planning a trivial change | Process overhead exceeds the work. Right-size. |

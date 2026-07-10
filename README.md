@@ -1,6 +1,7 @@
 # Better Coding Skills — a generic skill set for AI coding agents
 
-> 🇩🇪 Deutsche Version: [README.de.md](README.de.md)
+> **Docs language:** English is the primary documentation language; a German
+> README is provided as a convenience: 🇩🇪 [README.de.md](README.de.md)
 
 A set of 10 composable `SKILL.md` files that give a coding agent (Claude Code,
 OpenAI Codex, Cursor, Windsurf, and any agent reading the open
@@ -201,26 +202,35 @@ These come from what the community learned the hard way, and from Anthropic's
 Each skill is a folder containing a `SKILL.md`. Install by placing the folders
 in the directory your agent scans. **Global** = available in every coding
 session on the machine. **Project** = only in that repo (committed, shared
-with the team). See [INSTALL.md](INSTALL.md) for the condensed reference.
+with the team). See [INSTALL.md](INSTALL.md) for the condensed reference, or
+the step-by-step guides per tool:
+[Claude Code](docs/install/claude-code.md) ·
+[OpenAI Codex](docs/install/openai-codex.md) ·
+[Windsurf/Devin](docs/install/windsurf.md) ·
+[Cursor](docs/install/cursor.md)
 
 ### Quick start (automated, covers all four tools)
 
-The scripts install into `.claude/skills` **and** `.agents/skills` — together
-those two locations are read by all four tools:
+One cross-platform installer (Linux/macOS/Windows, Python 3.8+):
 
 ```bash
-# macOS / Linux / Git Bash
-./install.sh                    # global (all sessions)
-./install.sh --project          # current project only
+python install.py               # interactive: scope + targets
+python install.py --yes         # global (all sessions), standard targets
+```
+
+Or the shell-native scripts (no Python needed):
+
+```bash
+./install.sh                    # macOS / Linux / Git Bash  (--project for repo-only)
 ```
 
 ```powershell
-# Windows PowerShell
-.\install.ps1                   # global (all sessions)
-.\install.ps1 -Project          # current project only
+.\install.ps1                   # Windows PowerShell        (-Project for repo-only)
 ```
 
-Restart the tool (or start a new session) afterwards.
+All installers fill `.claude/skills` **and** `.agents/skills` — together those
+two locations are read by all four tools. Restart the tool (or start a new
+session) afterwards.
 
 ### Directory matrix (manual install)
 

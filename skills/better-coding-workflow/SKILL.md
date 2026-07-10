@@ -2,7 +2,7 @@
 name: better-coding-workflow
 description: "Write, change, refactor, or extend code with engineering discipline — the default skill for ALL implementation work in any language. MUST be used whenever code is written or modified: implementing a feature, fixing a bug, refactoring, extending a file, or executing an approved plan — even when the user does not say clean code or tests. Enforces think-before-coding, smallest-change-first, proactive modularization, reuse over duplication, TDD with evidence, error handling, secrets hygiene, scope control, context management, and clean git history. Trigger: /better-coding-workflow"
 metadata:
-  version: "2.6.0"
+  version: "2.12.0"
   license: Apache-2.0
 ---
 
@@ -51,9 +51,9 @@ Explore → Plan → Test-first → Implement (small diffs) → Verify with evid
 - For multi-file or uncertain changes, write the plan down first (a short list
   of files, responsibilities, and tests) and work against it. This survives long
   sessions and context resets.
-- After two failed correction attempts on the same problem, stop patching. Reset:
-  re-read the relevant code, restate the problem, and try a cleaner approach
-  rather than layering fixes.
+- After two failed correction attempts on the same problem, stop patching —
+  you are debugging now, not building. Switch to `/better-coding-debug` for the
+  root-cause process; its three-strike rule then governs fix attempts.
 
 ---
 
@@ -372,6 +372,27 @@ the human decide — do not expand scope automatically.
 
 ---
 
+## Responding to review feedback
+
+When acting on findings from `/better-coding-review`, a human reviewer, or a
+subagent, feedback is a set of *suggestions to evaluate* — not orders to obey:
+
+- **Verify each item against the code before implementing it.** Reviewers
+  (human or AI) misread; confirm the problem is real in the current source.
+- **Push back with technical reasoning when a finding is wrong** — don't
+  implement something you can show is incorrect. Being right matters more than
+  being agreeable.
+- **No performative agreement.** Skip "You're absolutely right!" and thanks;
+  the response is the fix or the counter-argument, not the pleasantry.
+- **One item at a time, each verified.** Address findings individually and
+  confirm each; don't batch-apply a list and assume it all landed.
+- **A gap-hunting reviewer manufactures gaps.** Chasing every speculative
+  finding leads to over-engineering (defensive code, tests for impossible
+  cases). Fix what affects correctness or the stated requirements; note the
+  rest as optional.
+
+---
+
 ## Self-review before handing back
 
 Before saying you're finished, re-read your own diff as if reviewing someone
@@ -381,37 +402,22 @@ their own work.
 
 ```
 [ ] Smallest change for the task? Nothing unrelated bundled in?
-[ ] Any file/function that should have been split?
-[ ] Duplicated logic that should reuse an existing utility?
-[ ] Errors handled, not swallowed? No secrets in source?
-[ ] Tests added/updated and actually run, with output seen?
-[ ] Test written before implementation (TDD)?
+[ ] Any file/function that should have been split? Each responsibility in the right module?
+[ ] Duplicated logic that should reuse an existing utility? Anything speculative to cut?
+[ ] Errors handled, not swallowed? No secrets in source? Input validated at trust boundaries?
+[ ] Tests added/updated and actually run, with output seen? Written before implementation?
+[ ] Tests verify behavior — not rigged to pass?
 [ ] No hallucinated APIs/packages/schemas — everything verified to exist?
-[ ] Comments true, docs in sync? Narration removed?
-[ ] Debug output and dead code removed?
+[ ] Comments true, docs in sync? Narration, debug output, dead code removed?
+[ ] Will this still make sense in 12 months?
 [ ] Context still manageable (not past ~50%)?
 ```
 
 A delete-focused pass pays off: the best review often removes code rather than
 adds it. Ask "what here doesn't earn its place?" and cut it.
 
-### Anti-agent safeguard checklist
-
-Run this before finalizing any non-trivial change:
-
-- **Hallucination** — did I assume an API/package/schema without verifying it?
-- **Complexity** — is there a simpler solution? Did I add anything speculative?
-- **Reuse** — does equivalent code already exist?
-- **Architecture** — is each responsibility in the right module?
-- **Modularization** — did this change push a file/function past its threshold,
-  and if so did I split by responsibility?
-- **Tests** — is behavior verified, with evidence, by tests I didn't rig?
-- **Security** — secrets, input validation, injection safety all handled?
-- **Scope** — did I change more than was requested?
-- **Docs** — are comments and docs still true after this change?
-- **Maintenance** — will this still make sense in 12 months?
-
-If any answer is concerning: stop, reassess, simplify, verify.
+If any answer on the checklist is concerning: stop, reassess, simplify,
+verify.
 
 ---
 
@@ -445,6 +451,11 @@ Follow-up recommendations:(separate issues found, not auto-fixed)
 
 Never conclude with "should work," "probably fixed," or "might solve it." Only
 conclude with verified results.
+
+**More packages left in the plan?** Re-invoke `/better-coding-workflow` before
+starting the next one — this body has been in context for a while and may have
+partially scrolled out. A fresh load costs a few tokens; silently drifting back
+to ad-hoc coding costs the discipline.
 
 ---
 

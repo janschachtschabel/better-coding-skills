@@ -4,6 +4,283 @@ All notable changes to this skill set are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [2.12.1] — 2026-07-11
+
+Tooling/docs-only release (no skill changes).
+
+### Added
+
+- **`install.py` — one installer file for Linux, macOS, and Windows**
+  (Python 3.8+, stdlib only). Interactive by default (asks scope
+  global/project and target tools), non-interactive via flags
+  (`--yes`, `--project [DIR]`, `--targets standard|windsurf|cursor|all`).
+  `standard` fills `.claude/skills` + `.agents/skills` (covers all four
+  tools); `all` additionally fills the Windsurf-native
+  (`~/.codeium/windsurf/skills` global / `.windsurf/skills` project) and
+  Cursor-native (`.cursor/skills`) directories. Both modes tested (10 skills
+  in every target directory). `install.sh` / `install.ps1` remain as
+  dependency-free alternatives; README (EN/DE), INSTALL.md, and all four
+  per-tool guides now present the Python installer as the universal option.
+
+---
+
+## [2.12.0] — 2026-07-11
+
+### Added
+
+- **Per-tool installation guides** under `docs/install/` (English, the
+  primary docs language): [claude-code.md](docs/install/claude-code.md),
+  [openai-codex.md](docs/install/openai-codex.md),
+  [windsurf.md](docs/install/windsurf.md) (Cascade/Devin),
+  [cursor.md](docs/install/cursor.md). Each covers paths (global vs project,
+  Windows note), automated + manual install, verify steps, first boot via
+  /better-coding-start, update/uninstall, and tool-specific troubleshooting
+  (duplicate listings, Codex config.toml disable, Windsurf @-mentions vs
+  slash, Cursor backwards-compat directories). Linked from README (EN + DE)
+  and INSTALL.md.
+
+- **`start`: Step 2.5 — interaction language.** The boot now asks once which
+  language the user prefers for the conversation (defaulting to the language
+  they already write in) and honors it for explanations and reports. Two fixed
+  boundaries: code/identifiers/comments/commit messages/docs stay English (the
+  plan skill's language convention) unless the constitution says otherwise,
+  and the set's fixed markers (activation lines, severity labels, checklists)
+  are never translated. Durable on request via one constitution line:
+  "Interaction language: X (code, comments, and docs remain English)."
+
+### Changed
+
+- **Docs language policy made explicit:** English is the primary documentation
+  language throughout (README, INSTALL, guides, WORKFLOW, all skills); the
+  German README is a convenience addition and now says so, linking the English
+  per-tool guides.
+
+---
+
+## [2.11.0] — 2026-07-11
+
+Re-invocation hardening: a systematic audit of every measure that keeps the
+skills loaded found the discipline lived in start/plan/help but was silent
+exactly where the package loop happens — workflow and verify themselves — and
+lacked a concrete unloaded-detection test. All layers now covered.
+
+### Changed
+
+- **`workflow`: self-referential reload reminder.** The completion section now
+  ends with "More packages left in the plan? Re-invoke /better-coding-workflow
+  before starting the next one" — the skill reminds about its own reload at
+  exactly the moment the next package begins.
+- **`verify`: terminal state for mid-plan packages.** New terminal state: if
+  more packages remain, the next one starts with step 0 (re-invoke workflow,
+  + frontend for UI) before any code.
+- **Self-check heuristic (the concrete unloaded-test):** "about to write code
+  with no recent '▸ better-coding-workflow active' line in context → the skill
+  has unloaded; reload first." Added to start Step 2 **and** to the durable
+  constitution block (so it survives context loss); this repo's CLAUDE.md
+  updated to match.
+- **`plan`: step 0 shown literally.** The skill-refresh section now includes a
+  concrete tasks.md example (phase header with "Step 0: invoke
+  /better-coding-workflow"), so plans copy the line verbatim instead of
+  paraphrasing it away. Compensating trims keep plan under 500 lines
+  (pipeline prose, recommend section, 2 anti-pattern rows covered elsewhere).
+- **INSTALL.md: optional hard gate documented** — Claude Code hooks can enforce
+  the reload deterministically; noted as harness-specific and deliberately
+  outside the portable set.
+
+Coverage after this release: description-level (workflow's "MUST be used
+whenever code is written"), chain-level (orient routes name each skill),
+plan-level (step 0 per package, literal), skill-level (workflow + verify
+remind at package boundaries), durable level (constitution block with
+re-invocation rule + self-check), and human level (help). 
+
+---
+
+## [2.10.0] — 2026-07-03
+
+### Changed
+
+- **`start`: host-agent detection for the target file.** New Step 3a detects
+  which agent is running the skill — self-identity in the system prompt,
+  injected-instruction fingerprints ("AGENTS.md instructions for…" = Codex-
+  style host; injected project CLAUDE.md = Claude Code), directory traces
+  (`.claude/` / `.codex/` / `.agents/` / `.cursor/` / `.windsurf/`) — and picks
+  the file that host actually re-injects: Claude Code → `CLAUDE.md`;
+  Codex/Cursor/Windsurf → `AGENTS.md`. If still unsure it asks one direct
+  question instead of guessing. Mixed-tool teams: offers to mirror the block
+  into the other file so every tool sees the same workflow.
+
+- **`start`: offers additional project info (Step 3c).** After the workflow
+  block, asks whether to also add Tech stack / Commands / Conventions /
+  Architecture sections — detected from manifests, gaps filled via one
+  multiple-choice batch, filtered by the earn-its-place test. Template
+  ownership stays with `/better-coding-orient` Part 2 (invoked when the host
+  supports it); orient notes the delegation.
+
+- **`start`: fresh-project scaffolding (Step 3d).** When booted in an empty or
+  barely-started folder, offers (never silently) a minimal setup: `git init` +
+  stack-appropriate `.gitignore`, README stub, `docs/plans/` for the plan
+  skill, and the instruction file. Explicitly does NOT scaffold framework/app
+  code — that remains routed implementation work.
+
+---
+
+## [2.9.0] — 2026-07-03
+
+Consistency pass after a second, adversarial review of the merge/split
+decision. The 10-skill macro-structure was re-confirmed (every candidate merge
+was re-examined and rejected for cause); three genuine micro-inconsistencies
+between skills were found and fixed.
+
+### Changed
+
+- **`frontend`: severity labels unified with the rest of the set.** Audit-mode
+  findings previously used a third scheme (BLOCKING/IMPORTANT/NIT alongside
+  review's CRITICAL/MAJOR/MINOR/NIT and audit's Critical/High/Medium/Low). Now
+  uses review's four labels with a11y-adapted definitions (CRITICAL = locks
+  people out / legal violation). One severity language across review, audit,
+  and frontend.
+
+- **`workflow` ↔ `debug`: strike rules turned into one escalation ladder.**
+  workflow said "stop after two failed correction attempts" while debug said
+  "three failed fixes"; the two numbers now compose instead of conflicting —
+  two failed corrections while building = you are debugging, switch to
+  `/better-coding-debug`; debug's three-strike rule then governs fix attempts
+  before the architecture is questioned.
+
+- **`workflow`: the two ~70%-overlapping final checklists merged into one.**
+  "Self-review before handing back" and "Anti-agent safeguard checklist"
+  duplicated each other (smallest change, splitting, reuse, tests, secrets,
+  hallucination, docs). One merged checklist now carries the union (adds:
+  right-module placement, speculative-code cut, trust-boundary validation,
+  non-rigged tests, 12-month sense check); ~15 lines saved and no ambiguity
+  about which list to run.
+
+### Structure review (documented, unchanged)
+
+Re-examined merges: start→orient (rejected: session vs per-task cadence —
+would reintroduce the over-trigger fixed in 2.3.0), audit→review (rejected:
+different scope, output, trigger), debug→workflow (rejected: distinct iron
+law and trigger space), verify→workflow (rejected: the gate must fire on
+"done" claims even when workflow has unloaded), help removal (kept: the only
+safe read-only responder for human how-to questions). Known accepted cost:
+the ten-skill map exists in four places (help, start, README EN/DE) — the
+price of self-contained skills; noted for maintenance.
+
+---
+
+## [2.8.1] — 2026-07-03
+
+Gap-analysis pass over a further batch of skill sources (getsentry/skills,
+affaan-m/everything-claude-code codebase-onboarding, openai/codex AGENTS.md,
+anthropics/defending-code-reference-harness, and the awesome-* discovery
+lists). Result: the sources largely **validate** the existing set; one concrete
+enhancement was adopted, and a structure review concluded the 10-skill layout
+is correct (see below).
+
+### Changed
+
+- **`orient`: sharper codebase exploration** (from codebase-onboarding) — an
+  ordered "read in this order" recon list (manifest → framework config → entry
+  point → 2-level dir tree → `.env.example`/CI), a "trust code over config /
+  flag unknowns rather than invent" heuristic, and a rule to **enhance an
+  existing constitution rather than replace it** (preserve the team's rules,
+  mark additions).
+
+### Reviewed, not changed
+
+- **Structure (10 skills) confirmed.** The 7 working skills (plan, workflow,
+  review, audit, debug, verify, frontend) each have a distinct trigger, moment,
+  and output and match industry consensus; the 3 meta-skills (start, orient,
+  help) each own a distinct cadence/audience (session-boot / per-task / human
+  Q&A). Consolidating was considered and rejected: merging start→orient would
+  overload orient's per-task trigger with a once-per-session action (the
+  over-trigger regression fixed in 2.3.0), and merging audit→review conflates
+  two different scopes and outputs. `help` is the only optional one; kept
+  because it is the safe read-only responder to human "how do I use these"
+  questions.
+
+### Confirmed already covered
+
+- Autonomous-vuln-harness methodology (execution-verified findings, fix only
+  valid when the repro no longer triggers and no variant bypasses) → `debug`
+  security section + `verify`. Real AGENTS.md structure (imperative Do/Don't,
+  module-size limits) → `orient` constitution template. code-simplifier →
+  `workflow` YAGNI/delete-pass + `review` over-engineering pass. Production
+  observability → `debug` production-only section.
+
+---
+
+## [2.8.0] — 2026-07-03
+
+### Changed
+
+- **`better-coding-start`: the durable constitution block is now complete.**
+  Previously it wrote only the pipeline + a short re-invoke list. Now Step 3:
+  - **Creates the instruction file project-specifically if missing** — new
+    Step 3a picks `CLAUDE.md` (Claude Code) or `AGENTS.md` (Codex/others) and
+    creates it when the project has neither, rather than assuming one exists.
+  - **The written block now names all ten skills with their function** (one
+    line each), states the pipeline/chains, and carries the full re-invocation
+    rule — including, explicitly, that `/better-coding-workflow` must be
+    re-loaded **before each new implementation package or coding section**
+    (plus `/better-coding-frontend` for UI). This is the durable, always-
+    re-injected copy of the operating procedure, so the agent stays aware of
+    the whole set and the reload discipline even after skill bodies scroll out.
+  - Kept lean by design (one line per skill; a note forbids expanding it into
+    paragraphs — Codex still truncates instruction files at 32 KiB).
+- This repo's own `CLAUDE.md` refreshed to the new fuller block as the
+  reference example.
+
+---
+
+## [2.7.0] — 2026-07-03
+
+Knowledge integration from four external sources — Anthropic's official Claude
+Code best-practices doc, anthropics/skills, Vercel Labs agent-skills, and the
+VoltAgent awesome-agent-skills list — plus the pending `receiving-code-review`
+gap from the superpowers pass. Only portable, stack-neutral, non-duplicating
+items were adopted.
+
+### Changed
+
+- **`workflow`: new "Responding to review feedback" section** — closes the one
+  genuine gap found across the superpowers and best-practices passes. The set
+  taught how to *give* a review but nothing owned how to *act on* feedback:
+  verify each item against the source before implementing, push back with
+  technical reasoning when a finding is wrong, no performative agreement
+  ("You're absolutely right!"), one item at a time each verified, and don't
+  chase gap-hunting findings into over-engineering. `review` cross-references
+  it (keeps review read-only; acting on findings is implementation work).
+
+- **`orient`: constitution quality heuristic** (from the official CLAUDE.md
+  guidance) — the "would removing this line cause a mistake?" earn-its-place
+  test, a lean include/exclude rule (include what the agent can't infer;
+  exclude idioms and file-by-file descriptions), and emphasis/pruning guidance
+  (IMPORTANT/YOU MUST sparingly; if a present rule keeps being violated the
+  file is too long — prune, don't add).
+
+- **`verify`: end-to-end / run-the-app verification** (from webapp-testing +
+  "verify UI visually") — new evidence row "Feature works end-to-end" (ran the
+  actual app: CLI output / driven UI / browser screenshot) and an explicit note
+  that passing unit tests are not proof a user-facing feature works; verify by
+  running the real application and showing the observed behaviour.
+
+### Deliberately not adopted
+
+- Framework-specific skills (Vercel/React/Next/Angular/Expo, TestMu framework
+  test generators) — the set is stack-neutral by principle.
+- Harness-specific Claude Code config (permission modes, `/clear`, hooks,
+  checkpoints/rewind, non-interactive `-p`, fan-out loops) — not portable to
+  Codex/Cursor/Windsurf; the portable kernels (context discipline, fresh-context
+  review, scoped subagent investigation, CLI tools like `gh`) were already in.
+- Document/design/art skills (docx, pptx, xlsx, pdf, canvas, brand, theme) and
+  MCP/artifact builders — out of scope for a coding-discipline set.
+- Already covered: explore→plan→code (orient/plan/workflow), the verify gate,
+  self-contained specs with interfaces + out-of-scope (plan), interview-the-user
+  clarification (plan), scoped subagent investigation (orient/audit).
+
+---
+
 ## [2.6.0] — 2026-07-03
 
 ### Added

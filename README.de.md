@@ -1,7 +1,12 @@
 # Better Coding Skills — ein generisches Skill-Set für KI-Coding-Agenten
 
-> 🇬🇧 English version: [README.md](README.md) · Vollständige Referenz:
+> 🇬🇧 **Englisch ist die primäre Doku-Sprache** — diese deutsche README ist
+> eine Ergänzung: [README.md](README.md) · Vollständige Referenz:
 > [WORKFLOW.md](WORKFLOW.md) · Versionshistorie: [CHANGELOG.md](CHANGELOG.md)
+> · Schritt-für-Schritt-Installation je Tool (englisch):
+> [Claude Code](docs/install/claude-code.md) ·
+> [Codex](docs/install/openai-codex.md) ·
+> [Windsurf](docs/install/windsurf.md) · [Cursor](docs/install/cursor.md)
 
 Ein Set aus 10 komponierbaren `SKILL.md`-Dateien, die einem Coding-Agenten
 (Claude Code, OpenAI Codex, Cursor, Windsurf und jedem Agenten, der das offene
@@ -64,24 +69,28 @@ allen Coding-Sessions auf dem Rechner. **Projekt** heißt: nur in diesem Repo
 
 ### Schnellstart (automatisiert, alle vier Tools)
 
-Die Skripte installieren in `.claude/skills` **und** `.agents/skills` —
-zusammen decken diese beiden Orte alle vier Tools ab:
+Ein plattformübergreifender Installer (Linux/macOS/Windows, Python 3.8+):
 
 ```bash
-# macOS / Linux / Git Bash
-./install.sh                    # global (alle Sessions)
-./install.sh --project          # nur aktuelles Projekt
-./install.sh --project pfad/    # nur bestimmtes Projekt
+python install.py               # interaktiv: Scope + Ziel-Tools wählen
+python install.py --yes         # global (alle Sessions), Standard-Ziele
+python install.py --project --yes         # nur aktuelles Projekt
+python install.py --targets all --yes     # zusätzlich Windsurf-/Cursor-native Ordner
+```
+
+Ohne Python: die Shell-Skripte tun dasselbe:
+
+```bash
+./install.sh                    # macOS / Linux / Git Bash (--project für Projekt)
 ```
 
 ```powershell
-# Windows PowerShell
-.\install.ps1                   # global (alle Sessions)
-.\install.ps1 -Project          # nur aktuelles Projekt
-.\install.ps1 -Project -Path X  # nur bestimmtes Projekt
+.\install.ps1                   # Windows PowerShell (-Project für Projekt)
 ```
 
-Danach das Tool neu starten bzw. eine neue Session beginnen.
+Alle Installer befüllen `.claude/skills` **und** `.agents/skills` — zusammen
+decken diese beiden Orte alle vier Tools ab. Danach das Tool neu starten bzw.
+eine neue Session beginnen.
 
 ### Verzeichnis-Matrix (manuelle Installation)
 

@@ -2,7 +2,7 @@
 name: better-coding-frontend
 description: "Build or audit user interfaces to a quality floor: accessibility (WCAG 2.2 AA), UX states (loading/empty/error), design-system consistency, responsive layout, internationalization, frontend testing, and GDPR/privacy hygiene. MUST be used whenever UI is built, reshaped, or reviewed in any stack (React, Angular + Material, Vue, Svelte, Web Components, plain HTML/CSS) — even if the user does not say accessibility or frontend. Stack-neutral anti-generic-AI-look principles; build mode sets the quality floor while coding, audit mode reports read-only. Visual/aesthetic direction belongs to a design skill, not this one. Trigger: /better-coding-frontend"
 metadata:
-  version: "2.6.0"
+  version: "2.12.0"
   license: Apache-2.0
 ---
 
@@ -424,10 +424,11 @@ Group findings by dimension, then by severity. Each finding:
   Fix:     <specific, actionable change>
 ```
 
-Severity: `[BLOCKING]` (a11y failure that locks people out, or a legal/privacy
-violation) · `[IMPORTANT]` (real usability harm) · `[NIT]` (polish).
+Severity — same labels as `/better-coding-review`: `[CRITICAL]` (a11y failure
+that locks people out, or a legal/privacy violation) · `[MAJOR]` (real
+usability harm) · `[MINOR]` (improvement worth making) · `[NIT]` (polish).
 
-Close with: `Verdict: <N blocking, M important, K nits>.` and, for a11y, note
+Close with: `Verdict: <N critical, M major, K minor, J nits>.` and, for a11y, note
 that automated tooling covers only part of the surface — manual keyboard + zoom
 + screen reader checks were/weren't done.
 
