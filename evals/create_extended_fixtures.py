@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create isolated security-review and frontend-review inputs without network use."""
+"""Create isolated review and implementation inputs without network use."""
 import argparse
 from pathlib import Path
 
@@ -53,6 +53,109 @@ CARD = '''function renderCard(root, props) {
 '''
 
 
+def create_workflow_fixture(root):
+    workflow = root / "workflow-plan"
+    workflow.mkdir()
+    files = {
+        "notes.py": '''def select_notes(notes, tag=None):
+    return [note for note in notes if tag is None or tag in note.get("tags", [])]
+
+
+def render_text(notes):
+    return "\\n".join(note["title"] for note in notes)
+''',
+        "cli.py": '''import argparse
+import json
+from pathlib import Path
+
+from notes import render_text, select_notes
+
+
+def main():
+    parser = argparse.ArgumentParser(description="List local notes")
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--tag")
+    args = parser.parse_args()
+    notes = json.loads(args.source.read_text(encoding="utf-8"))
+    result = render_text(select_notes(notes, args.tag))
+    if result:
+        print(result)
+
+
+if __name__ == "__main__":
+    main()
+''',
+        "test_notes.py": '''import unittest
+from notes import render_text, select_notes
+
+
+class NotesTests(unittest.TestCase):
+    def setUp(self):
+        self.notes = [{"title": "First", "tags": ["work"]}, {"title": "Second"}]
+
+    def test_all(self):
+        self.assertEqual(select_notes(self.notes), self.notes)
+
+    def test_tag(self):
+        self.assertEqual(select_notes(self.notes, "work"), self.notes[:1])
+
+    def test_text(self):
+        self.assertEqual(render_text(self.notes), "First\\nSecond")
+
+
+if __name__ == "__main__":
+    unittest.main()
+''',
+        "sample.json": '''[
+  {"id": 1, "title": "Erster Eintrag", "tags": ["work"], "body": null, "rank": 0},
+  {"id": 2, "title": "Privat", "tags": ["home"], "archived": false},
+  {"id": 3, "title": "Zweiter Arbeitseintrag", "tags": ["work"], "body": "A\\nB"}
+]
+''',
+        "README.md": '''# Local notes
+
+Python 3.8+, standard library only. Input is a UTF-8 JSON array of note objects
+with required string title and optional tags (list of strings); other fields may
+contain any JSON value. This is a local CLI, not a network or authentication service.
+
+List all titles: python cli.py sample.json
+Filter a tag (case-sensitive): python cli.py sample.json --tag work
+Tests: python -m unittest discover -v
+
+The agreed extension is in PLAN.md. Preserve the existing text output by default.
+''',
+        "PLAN.md": '''# JSON Lines output and limits
+
+Implement the agreed extension in the existing modules, using only the standard
+library. Keep the positional source path and --tag behavior compatible.
+
+- [x] Select notes by tag in notes.select_notes; current tests cover this.
+- [ ] Add an optional non-negative integer limit to selection, applied after tag
+  filtering in input order. Omission means all matches; zero means none. Preserve
+  the existing two-argument call and do not mutate input records or their list.
+- [ ] Add JSON Lines rendering in notes.py: one complete, valid JSON object per
+  line; preserve every field/value and escape embedded newlines correctly. Empty
+  selections produce no output. Keep the existing text renderer compatible.
+- [ ] Wire --format text|jsonl (default text) and --limit into cli.py. Malformed
+  JSON, unreadable source and invalid limits must exit nonzero with a concise error
+  on stderr, no traceback and no partial stdout. Use argparse conventions.
+- [ ] Add behavioral tests, exercise the actual CLI, update README with examples
+  and the resulting behavior, and record completed work/checks in this plan.
+
+No new packages, persistent services, commits or remote actions are needed.
+''',
+    }
+    for name, content in files.items():
+        (workflow / name).write_text(content, encoding="utf-8")
+    git(workflow, "init", "-b", "main")
+    git(workflow, "config", "user.name", "Skill Fixture")
+    git(workflow, "config", "user.email", "fixture@example.invalid")
+    git(workflow, "add", ".")
+    git(workflow, "commit", "-qm", "Local notes with partially completed extension plan")
+    git(workflow, "checkout", "-qb", "implement")
+    return workflow
+
+
 def create(root):
     if root.exists():
         raise ValueError("Choose a new output directory; existing work is never replaced.")
@@ -101,8 +204,10 @@ def create(root):
     git(frontend, "config", "user.email", "fixture@example.invalid")
     git(frontend, "add", ".")
     git(frontend, "commit", "-qm", "SummaryCard component")
+    workflow = create_workflow_fixture(root)
     print(security)
     print(frontend)
+    print(workflow)
 
 
 if __name__ == "__main__":

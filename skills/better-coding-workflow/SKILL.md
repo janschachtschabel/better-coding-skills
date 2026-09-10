@@ -1,6 +1,6 @@
 ---
 name: better-coding-workflow
-description: "Implement a scoped feature, fix, or refactor, or execute an existing plan. Use for code changes with focused verification and diff review; not for a planning-only request or a read-only assessment."
+description: "Carry out coding work from request or existing plan to working, verified changes. Use to build features, fix bugs, refactor or extend code, execute implementation tasks, and resume unfinished coding work. Reads the code, edits and integrates it, runs checks, repairs failures and continues through the requested scope. Planning-only and read-only review use their own skills."
 metadata:
   version: "3.1.0"
   license: Apache-2.0
@@ -8,31 +8,38 @@ metadata:
 
 # Better Coding Workflow
 
-Implement the requested behavior with clear boundaries, meaningful tests and
-verified results. This is the continuous engineering discipline for implementation,
-not a substitute for the user's requirements. Orientation, verification and
-self-review are included; companion skills are optional.
+Take responsibility for implementing the user's requested change. Produce working
+code, the necessary tests and integration, and verified results. Use an existing
+plan when provided; start directly from a sufficiently clear coding request when
+there is no plan. Keep working through the agreed scope until it is complete or a
+specific blocker requires the user's input.
 
-## The working loop
+Use the sequence below to do the work. Its engineering guidance belongs to the
+step where it changes an implementation decision. Apply it while editing and
+checking; a list of recommendations or a rules-compliance report does not fulfill
+an implementation request.
 
-Understand the affected code → define success → establish the relevant check →
-implement a coherent slice → run checks → inspect the diff → update the plan/docs.
+## 1. Take up the task and inspect the current code
 
-For a small edit, an inline approach is enough. For interacting changes, use the
-existing written plan or record files, responsibilities and acceptance criteria.
-Do not turn a typo into a feature-development ceremony. For uncertain architecture,
-resolve the design before implementing the dependent part.
+Identify the requested end state: an implemented local change, a completed plan,
+a repair from review findings, or an already-authorized branch/PR update. Read
+applicable project instructions and inspect branch, staged/unstaged and untracked
+work. Preserve unrelated changes; isolate your work when needed.
 
-Inspect branch and working-tree state first. Preserve unrelated user edits,
-staged work and untracked files. Isolate your work when necessary; never clean or
-reset the user's work to obtain a convenient starting point.
+For an existing plan, read its requirements, decisions, dependencies and task state.
+Compare checked-off work with the actual implementation and tests. Resume from
+what remains; do not recreate finished work or restart planning without a reason.
+If the plan has drifted, resolve routine inconsistencies from the code and current
+user request, then update that plan. Raise only decisions that materially affect
+the product, compatibility, data or authorization.
 
-If repeated corrections do not improve the evidence, switch from patching to
-investigation: reproduce, trace the boundary and test one hypothesis. After two
-failed fixes, reassess before trying a materially different explanation. Use an
-available debug skill when useful, without abandoning a solvable task at a retry quota.
+Find the actual entry point, affected modules, callers, nearby implementation
+examples and configured test/build commands. Read enough to locate the change and
+its check, then start implementing. A scoped change does not need a repository-wide
+audit. For a genuinely empty project, establish the smallest runnable project
+slice using the requested stack before extending it.
 
-## 1. Think before coding
+### Understand the task and success criteria
 
 For a new/unfamiliar project, requested durable project instructions, or conflicts
 between plans and implementation, read
@@ -58,9 +65,65 @@ from project evidence. Preserve existing authorization and continue independent
 work. A request to implement authorizes the necessary local implementation and
 verification; do not require repeated approvals between ordinary work steps.
 
----
+### Use real project context and interfaces
 
-## 2. Make the smallest change that works
+Never assume APIs, methods, files, schemas, config formats, or framework
+behavior. Before using something, verify it exists; before changing something,
+read it first. If evidence is missing, state the uncertainty rather than
+inventing a plausible answer. Do not fabricate APIs, configuration keys,
+database schemas, file paths, or library behavior.
+
+### Keep context usable through the work
+
+Read before writing. Before modifying code, understand the surrounding module,
+its call sites, its dependencies, its tests, and the architectural boundaries it
+sits within. Patch root causes, not symptoms.
+
+When switching to an unrelated task, re-check assumptions and set aside details
+that no longer apply to the current request.
+
+#### Context management for long sessions
+
+Work from one current plan, keeping the next task and decisions visible. Search by
+path/symbol and read enough surrounding code to understand callers and invariants.
+Batch independent reads where available, but keep dependent edits and checks ordered.
+Retain diagnostic failures and avoid rereading unchanged source without a reason.
+
+For work spanning sessions, read [references/handoff.md](references/handoff.md)
+and maintain the specified handoff. On resume, verify actual branch/worktree state
+and changed assumptions. Load relevant instructions when needed; there is no
+universal percentage at which context becomes invalid or every skill unloads.
+
+## 2. Choose the next coherent implementation step
+
+For a small change, keep a short approach inline and execute it. For several
+interacting changes, reuse the written plan or create a short task list ordered
+by dependencies. Resolve uncertain design with the planning skill when useful;
+once the design is usable and implementation is authorized, continue coding.
+
+Choose the next ready task and record its expected behavior, affected files,
+consumer/caller, and verification. Keep one task in progress; mark it complete only
+after its implementation and check succeed. Separate independent work only when
+the boundaries and integration responsibility are clear.
+
+Build a usable path in coherent increments. A supporting helper or schema may be
+one increment; keep its consumers and end-to-end integration explicitly pending.
+Follow necessary prerequisite order rather than completing every backend, UI or
+test file in isolation and discovering incompatibilities at the end.
+
+For example, "add CSV export to the existing report page" can become:
+
+| Increment | Concrete result and check |
+| --- | --- |
+| Data selection | Reuse the report's permissions/filters and check allowed and rejected requests |
+| Export behavior | Produce CSV with the agreed columns, escaping and missing-value behavior |
+| Integration | Connect the route and download control; exercise the real response/download |
+| Completion | Check neighboring behavior, update usage notes, inspect the combined diff |
+
+Adapt the increments to the actual request. A one-line edit needs no task-board
+artifact. An existing plan should not be duplicated into a second specification.
+
+### Keep the change focused
 
 - **Surgical, not sweeping.** Change what the task needs and no more. No
   "while I'm here" refactors bundled into a feature commit — they hide the real
@@ -82,7 +145,7 @@ verification; do not require repeated approvals between ordinary work steps.
   refactors hidden inside a feature change make review impossible and bugs hard
   to bisect.
 
-### Reuse decision
+#### Reuse decision
 
 Before adding an abstraction or dependency, check whether the behavior is needed,
 then search the project's helpers and installed libraries. Consider the standard
@@ -94,13 +157,11 @@ and data integrity. A missing safeguard is not an optimization. Avoid wrapper
 layers that merely rename every method of an existing client without adding a
 useful contract. Prefer deleting obsolete paths only after checking their callers.
 
----
-
-## 3. Proactive modularization (before it hurts)
+### Place responsibilities deliberately
 
 Don't wait for a file to become a monolith. Split by responsibility as you go:
 
-### Split by responsibility, not by line count
+#### Split by responsibility, not by line count
 
 Look for distinct reasons to change: presentation, business rules, persistence,
 transport and formatting should not become accidental responsibilities of one unit.
@@ -117,9 +178,7 @@ verify before adding new behavior. Prefer clear names and early exits where they
 simplify control flow. Introduce a parameter object for a coherent concept, not
 solely because a function has more than five arguments.
 
----
-
-## 4. Audit for duplication and dependencies
+### Check reuse and dependencies
 
 - **Before writing a helper, search for an existing one.** Re-implementing a
   utility that already exists is a top source of drift. Reuse, or extend the
@@ -136,9 +195,97 @@ solely because a function has more than five arguments.
   decisions away from transport/UI details where those boundaries exist. Do not
   introduce an architecture migration as a side effect of a feature.
 
----
+## 3. Establish the behavior and the next check
 
-## 5. Handle errors and secrets properly
+Before changing testable logic, pin the outcome from the requirement or observed
+bug. Find the existing test level and fixtures, then add or adapt the smallest
+meaningful check for this increment. Run it and distinguish the intended failure
+from setup errors. Record relevant pre-existing failures separately so they are
+not mistaken for a regression introduced by the change.
+
+### Test-first verification and test quality
+
+Code without verification is a hypothesis.
+
+**Bug fixes:** reproduce the failure → write a failing test that captures it →
+implement the fix → confirm the test passes.
+
+**Refactors:** confirm current behavior is covered → refactor → confirm behavior
+is unchanged.
+
+**New features:** define acceptance criteria → write the failing test →
+implement → verify each criterion.
+
+#### TDD enforcement
+
+Where the project practices TDD, follow strict red-green-refactor:
+1. Write a failing test that captures the requirement.
+2. Run it. Watch it fail for the right reason.
+3. Write only enough code to pass it.
+4. Run it. Watch it pass.
+5. Refactor if needed, keeping the test green.
+6. Record the verified increment; commit when authorized and appropriate.
+
+For testable new logic and bug fixes, use the red/green sequence. If implementation
+already exists, add an independently specified regression and demonstrate it fails
+against the original behavior in an isolated copy or reversible experiment. Do not
+delete working or user-owned code to reenact TDD. State honestly which sequence ran.
+For prose/formatting and other changes without new logic, inspect the result and
+run the applicable existing check; do not create tests that only restate the edit.
+
+#### Testing discipline
+
+- The human owns the specification; the agent owns the implementation. An agent
+  that writes both the code and the tests in one pass tends to write tests that
+  validate its own bugs. Where possible, pin the expected behavior *before*
+  writing the implementation.
+- Exercise the real unit under test. Substitute external boundaries when isolation
+  requires it; understand their side effects and preserve their contract in a fake.
+  Do not mock away the authorization, parsing or state transition being tested.
+  Use an integration test where a fake cannot demonstrate the relevant behavior.
+- Never weaken, skip, or delete a test just to make the suite green. If a test
+  is genuinely wrong, say so explicitly and explain why.
+- Tests are deterministic — no reliance on timing, external services, or shared
+  mutable state. Each test sets up and tears down its own state.
+- Meaningful assertions: state the production mistake the test should catch.
+  Verify returned data, errors, persisted state or user behavior, not just mock
+  call counts, CSS classes or the implementation's own recomputed answer.
+- Include failure/edge cases from the contract. For permissions, test a different
+  user/tenant; for partial writes, assert state after failure; for null defaults,
+  include valid zero/false values. Avoid test-only switches in production code.
+- Readable — Arrange-Act-Assert; names describe scenario + expected outcome.
+
+#### If tests are impossible
+
+If tests are impossible in this context, state the reason and give an
+alternative means of verification. Do not silently skip verification.
+
+## 4. Write the code and connect it to its consumers
+
+Implement the selected increment in the actual source. Extend a fitting existing
+module or create the required one, update imports/callers and keep responsibilities
+clear. Work from observed APIs and conventions. Keep changes cohesive enough that
+a failing check identifies a useful boundary.
+
+Trace the changed behavior from its real entry point through the layers it uses.
+Connect routes/handlers, services, storage, configuration and UI only where the
+request needs them. Keep types, schemas, nullability and errors consistent across
+the producer and consumer. A helper, scaffold or mocked response alone does not
+complete a feature whose real caller is still unwired.
+
+Implement the contract's normal, error and edge paths together. Remove temporary
+stubs or debug output introduced for this task. When replacing behavior, switch its
+callers and retire obsolete paths after checking references. Keep necessary
+behavior-preserving extraction distinct from the functional change so each can be
+verified. Do not expand into unrelated cleanup.
+
+For APIs, migrations, external services, MCP tools or LLM-backed features, read
+[references/contracts.md](references/contracts.md) before changing the relevant
+contract. For substantial UI work, add an available frontend specialist and use
+the project's actual components, props and states. This workflow retains ownership
+of implementation and integration, including UI acceptance when no specialist exists.
+
+### Implement errors, boundaries and recovery
 
 - No swallowed exceptions, no bare `except:`, no empty `catch`. Errors from
   async calls and external services are caught and handled or deliberately
@@ -166,68 +313,26 @@ solely because a function has more than five arguments.
   contract is idempotent or effective deduplication prevents repeated effects.
 - Use structured, leveled logging. Log enough to debug; never log secrets.
 
----
+## 5. Run the change, diagnose failures and repair it
 
-## 6. Test-first verification and test quality
+Run the focused check, then relevant neighboring tests and the project's applicable
+type/lint/build checks. Exercise the changed interface where possible. Inspect the
+actual output. When a check fails, identify whether the cause is the patch, an
+existing defect, the test or the environment; repair failures caused by this work
+and rerun the affected check before advancing its dependent task.
 
-Code without verification is a hypothesis.
+After repeated unsuccessful fixes, stop stacking patches: reproduce, trace the
+boundary and test one hypothesis. After two failed fixes, reassess before trying a
+materially different explanation. Use an available debug skill for root-cause
+investigation, then resume this task with the verified fix. A retry count is a
+reason to change the investigation, not abandon an otherwise solvable request.
 
-**Bug fixes:** reproduce the failure → write a failing test that captures it →
-implement the fix → confirm the test passes.
+If a required runtime, permission or product decision is unavailable, record the
+specific blocked task and missing prerequisite. Complete independent authorized
+work. Do not silently remove an acceptance criterion or treat a blocked check as
+passed; ask only when progress on that dependency needs the user.
 
-**Refactors:** confirm current behavior is covered → refactor → confirm behavior
-is unchanged.
-
-**New features:** define acceptance criteria → write the failing test →
-implement → verify each criterion.
-
-### TDD enforcement
-
-Where the project practices TDD, follow strict red-green-refactor:
-1. Write a failing test that captures the requirement.
-2. Run it. Watch it fail for the right reason.
-3. Write only enough code to pass it.
-4. Run it. Watch it pass.
-5. Refactor if needed, keeping the test green.
-6. Commit.
-
-For testable new logic and bug fixes, use the red/green sequence. If implementation
-already exists, add an independently specified regression and demonstrate it fails
-against the original behavior in an isolated copy or reversible experiment. Do not
-delete working or user-owned code to reenact TDD. State honestly which sequence ran.
-For prose/formatting and other changes without new logic, inspect the result and
-run the applicable existing check; do not create tests that only restate the edit.
-
-### Testing discipline
-
-- The human owns the specification; the agent owns the implementation. An agent
-  that writes both the code and the tests in one pass tends to write tests that
-  validate its own bugs. Where possible, pin the expected behavior *before*
-  writing the implementation.
-- Exercise the real unit under test. Substitute external boundaries when isolation
-  requires it; understand their side effects and preserve their contract in a fake.
-  Do not mock away the authorization, parsing or state transition being tested.
-  Use an integration test where a fake cannot demonstrate the relevant behavior.
-- Never weaken, skip, or delete a test just to make the suite green. If a test
-  is genuinely wrong, say so explicitly and explain why.
-- Tests are deterministic — no reliance on timing, external services, or shared
-  mutable state. Each test sets up and tears down its own state.
-- Meaningful assertions: state the production mistake the test should catch.
-  Verify returned data, errors, persisted state or user behavior, not just mock
-  call counts, CSS classes or the implementation's own recomputed answer.
-- Include failure/edge cases from the contract. For permissions, test a different
-  user/tenant; for partial writes, assert state after failure; for null defaults,
-  include valid zero/false values. Avoid test-only switches in production code.
-- Readable — Arrange-Act-Assert; names describe scenario + expected outcome.
-
-### If tests are impossible
-
-If tests are impossible in this context, state the reason and give an
-alternative means of verification. Do not silently skip verification.
-
----
-
-## 7. Verify with evidence
+### Match evidence to the claim
 
 Before claiming success, run the check that can establish that claim. Inspect its
 exit code and actual output after the last relevant code change. Preserve useful
@@ -252,92 +357,38 @@ Run focused tests plus relevant neighboring regression checks. Broaden to the fu
 suite for a concrete integration risk or required project gate. Reuse evidence
 only while its code, inputs and environment remain unchanged.
 
----
+## 6. Review the increment and continue the implementation
 
-## 8. Hallucination prevention
+Inspect the increment's diff and changed callers against its requirement. Correct
+concrete defects within scope and rerun checks invalidated by the correction. Use
+an available review skill for a requested or useful independent assessment; keep
+implementation responsibility here and evaluate findings before applying them.
 
-Never assume APIs, methods, files, schemas, config formats, or framework
-behavior. Before using something, verify it exists; before changing something,
-read it first. If evidence is missing, state the uncertainty rather than
-inventing a plausible answer. Do not fabricate APIs, configuration keys,
-database schemas, file paths, or library behavior.
+Update the existing task record with the completed behavior and evidence. Then
+select the next ready task and repeat steps 2–6. Keep status messages brief and
+continue; a passed unit test, finished helper, commit or progress report does not
+finish a multi-task request. Stop at a review checkpoint only when the user or
+project actually requires one, not after an arbitrary number of tasks.
 
----
+If implementation reveals a necessary design change, update the affected plan
+and dependent tasks. Preserve the user's latest requirements and make remaining
+integration visible instead of marking unfinished work as complete.
 
-## 9. Context discipline
-
-Read before writing. Before modifying code, understand the surrounding module,
-its call sites, its dependencies, its tests, and the architectural boundaries it
-sits within. Patch root causes, not symptoms.
-
-When switching to an unrelated task, clear stale context so earlier, irrelevant
-details do not pollute the work.
-
-### Context management for long sessions
-
-Work from one current plan, keeping the next task and decisions visible. Search by
-path/symbol and read enough surrounding code to understand callers and invariants.
-Batch independent reads where available, but keep dependent edits and checks ordered.
-Retain diagnostic failures and avoid rereading unchanged source without a reason.
-
-For work spanning sessions, read [references/handoff.md](references/handoff.md)
-and maintain the specified handoff. On resume, verify actual branch/worktree state
-and changed assumptions. Load relevant instructions when needed; there is no
-universal percentage at which context becomes invalid or every skill unloads.
-
----
-
-## 10. Comments and documentation
-
-- Comments explain **why**, not what the code plainly says. Delete comments a
-  change makes false.
-- Use inline comments only for genuinely non-obvious logic. Remove narration —
-  agents tend to comment every line ("// loop over users"). Delete these.
-- Public APIs get purpose, params, returns, failure modes (docstrings / JSDoc /
-  TSDoc).
-- Keep README / changelog / migration notes in sync when behavior changes — in
-  the same change, not "later". Stale docs are worse than none.
-- Follow the project's language conventions for identifiers, comments and docs; answer the user in their language.
-- Record significant technical decisions (decision, reason, alternatives,
-  trade-offs) so future maintainers understand *why* the solution exists.
-- Document consequential limitations with their reason and upgrade trigger; reuse the project's convention rather than adding a comment marker everywhere.
-
----
-
-## 11. Refactoring rules
+### Refactor for a concrete reason
 
 Refactor only for a concrete reason: duplication, excessive complexity,
 testability problems, mixed responsibilities, a boundary that has become hard to understand, or a demonstrated maintenance cost. Do **not** refactor
 out of personal preference, style taste, or curiosity. Refactoring must preserve
 behavior — verify before and after.
 
----
-
-## 12. Keep git history clean
-
-- Inspect initial working-tree state and preserve unrelated edits; isolate the requested change.
-- One logical change per commit. Don't bundle a feature, a refactor, and a
-  formatting sweep into one commit. Break large agent output into a sequence of
-  logical commits.
-- Commit messages say what changed and why, in the project's convention.
-  Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`…) are a
-  good default.
-- Don't commit commented-out code, debug prints, `console.log`, secrets,
-  generated artifacts that don't belong in the repo, or unrelated changes
-  bundled together.
-
----
-
-## 13. Scope control
+### Control scope
 
 Solve the requested problem and only that. Do not redesign the system, modernize
 unrelated code, migrate frameworks, or refactor unrelated modules on your own
 initiative. If you discover additional issues, document them separately and let
 the human decide — do not expand scope automatically.
 
----
-
-## Responding to review feedback
+### Act on review feedback
 
 When acting on findings from `/better-coding-review`, a human reviewer, or a
 subagent, feedback is a set of *suggestions to evaluate* — not orders to obey:
@@ -356,9 +407,7 @@ subagent, feedback is a set of *suggestions to evaluate* — not orders to obey:
   cases). Fix what affects correctness or the stated requirements; note the
   rest as optional.
 
----
-
-## Self-review before handing back
+### Review your own diff
 
 Before saying you're finished, re-read your own diff as if reviewing someone
 else. Use an independent review when requested, required by the project, or permitted
@@ -384,9 +433,48 @@ adds it. Ask "what here doesn't earn its place?" and cut it.
 If any answer on the checklist is concerning: stop, reassess, simplify,
 verify.
 
----
+## 7. Finish the whole requested change
 
-## Completion criteria
+Reconcile the full requirement list with implemented behavior and evidence. Inspect
+the combined diff, close missing wiring or documentation, and run required final
+checks for the actual final code state. A task is complete when the requested flow
+works across its affected boundaries, not merely when all planned files exist.
+
+Commit, push or open a PR when requested or already authorized. Confirm repository,
+branch, included files and remote outcome. A coding request alone does not authorize
+merge, deployment, external messaging or discarding work. Give the user the result,
+verification and material limitations; use the handoff reference if work must resume
+in another session.
+
+### Update comments and documentation
+
+- Comments explain **why**, not what the code plainly says. Delete comments a
+  change makes false.
+- Use inline comments only for genuinely non-obvious logic. Remove narration —
+  agents tend to comment every line ("// loop over users"). Delete these.
+- Public APIs get purpose, params, returns, failure modes (docstrings / JSDoc /
+  TSDoc).
+- Keep README / changelog / migration notes in sync when behavior changes — in
+  the same change, not "later". Stale docs are worse than none.
+- Follow the project's language conventions for identifiers, comments and docs; answer the user in their language.
+- Record significant technical decisions (decision, reason, alternatives,
+  trade-offs) so future maintainers understand *why* the solution exists.
+- Document consequential limitations with their reason and upgrade trigger; reuse the project's convention rather than adding a comment marker everywhere.
+
+### Keep git history clean
+
+- Inspect initial working-tree state and preserve unrelated edits; isolate the requested change.
+- One logical change per commit. Don't bundle a feature, a refactor, and a
+  formatting sweep into one commit. Break large agent output into a sequence of
+  logical commits.
+- Commit messages say what changed and why, in the project's convention.
+  Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`…) are a
+  good default.
+- Don't commit commented-out code, debug prints, `console.log`, secrets,
+  generated artifacts that don't belong in the repo, or unrelated changes
+  bundled together.
+
+### Completion criteria and report
 
 A task is complete only when all of these hold:
 
@@ -417,18 +505,6 @@ Follow-up recommendations:(separate issues found, not auto-fixed)
 Never conclude with "should work," "probably fixed," or "might solve it." Only
 conclude with verified results.
 
-For APIs, migrations, external services, MCP tools or LLM-backed features, read
-[references/contracts.md](references/contracts.md) before designing those contracts
-and use its relevant checks during verification. For substantial UI work, an
-available frontend specialist can add detail; do not omit the UI acceptance
-criteria when no specialist is installed.
-
-Commit, push or open a PR when requested or already authorized. Confirm repository,
-branch, included files and remote outcome. A coding request alone does not authorize
-merge, deployment, external messaging or discarding work.
-
----
-
 ## Anti-patterns
 
 | Anti-pattern | Why it's harmful |
@@ -444,12 +520,12 @@ merge, deployment, external messaging or discarding work.
 | Hallucinating an API or package | Breaks at runtime; slopsquatting security risk. |
 | Holding multiple tasks in context | Degrades quality; each task pollutes the others. |
 
----
+## Relationship to other skills
 
-## Relationship to other work
-
-Planning settles uncertain design. Review assesses a defined change; audit assesses
-broader repository health. Debugging investigates an unknown failure; frontend
-adds interaction and visual expertise. This workflow can execute their actionable
-results independently, with orientation and verification included. No boot or
-mandatory sequence of companion invocations is needed.
+Planning resolves design and supplies tasks; this workflow implements them. Review
+assesses the resulting change; audit supplies broader findings or a repair roadmap.
+When their fixes are requested, implement and verify those fixes with this workflow.
+Debugging investigates a failure; return here to complete the implementation after
+its cause is understood. Frontend contributes UI expertise while this workflow
+coordinates the complete feature. Each companion is optional; orientation,
+verification and self-review remain available in this skill itself.

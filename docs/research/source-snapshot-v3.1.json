@@ -10,6 +10,12 @@
     },
     {
       "repository": "obra/superpowers",
+      "path": "skills/executing-plans/SKILL.md",
+      "blob_sha": "b51d97d2cc4c2ecc5eabecf27e499aa8c933efac",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md"
+    },
+    {
+      "repository": "obra/superpowers",
       "path": "skills/test-driven-development/SKILL.md",
       "blob_sha": "4320d8879a639d0536c2239bb80c9d7257ad8947",
       "url": "https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md"

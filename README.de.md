@@ -15,7 +15,7 @@ Die Skill-Anweisungen sind Englisch; der Agent antwortet in deiner Sprache.
 | Skill | Aufgabe | Installation |
 | --- | --- | --- |
 | [better-coding-plan](skills/better-coding-plan/SKILL.md) | Anforderungen, Entscheidungen und überprüfbare Arbeitsschritte planen | Kern |
-| [better-coding-workflow](skills/better-coding-workflow/SKILL.md) | Implementieren, Verhalten prüfen und eigenen Diff kontrollieren | Kern |
+| [better-coding-workflow](skills/better-coding-workflow/SKILL.md) | Coding-Aufgaben umsetzen und fortsetzen: Code schreiben, anbinden, testen, reparieren und fertigstellen | Kern |
 | [better-coding-review](skills/better-coding-review/SKILL.md) | Konkrete Fehler in Änderungen und PRs mit Belegen finden | Kern |
 | [better-coding-audit](skills/better-coding-audit/SKILL.md) | Risiken, technische Schulden und Roadmap bewerten; alte Befunde erneut prüfen | Kern |
 | [better-coding-debug](skills/better-coding-debug/SKILL.md) | Unklare Fehler reproduzieren, Ursachen prüfen und gezielt beheben | Optional |
@@ -64,6 +64,10 @@ Je nach Host wird der passende Skill auch automatisch ausgewählt.
 
 ## Die wichtigsten Änderungen in v3.1
 
+- Workflow führt durch die eigentliche Coding-Arbeit: Auftrag oder bestehenden Plan
+  aufnehmen, nächsten Schritt wählen, Tests und Code bearbeiten, integrieren, Fehler
+  beheben und bis zum fertigen Ergebnis weiterarbeiten. Die Fachregeln sind diesen
+  sieben Arbeitsschritten zugeordnet.
 - Ausführliche Architektur-, Security-, Fehler- und Testchecklisten stehen wieder
   in den Hauptdateien; zehn Referenzen ergänzen Beispiele und bedingte Verfahren.
 - Konkreter Community-Abgleich mit dokumentierten Übernahmen und Anpassungen.

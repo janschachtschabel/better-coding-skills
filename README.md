@@ -16,7 +16,7 @@ useful additions drive the revision; shorter files are not the success criterion
 | Skill | Job | Default install |
 | --- | --- | --- |
 | [better-coding-plan](skills/better-coding-plan/SKILL.md) | Turn uncertain work into an executable plan with acceptance criteria | Core |
-| [better-coding-workflow](skills/better-coding-workflow/SKILL.md) | Implement, verify the changed behavior and inspect the final diff | Core |
+| [better-coding-workflow](skills/better-coding-workflow/SKILL.md) | Carry out and resume coding work: implement tasks, connect callers, test, repair and finish the requested change | Core |
 | [better-coding-review](skills/better-coding-review/SKILL.md) | Find actionable defects in a diff/PR or specified code, with evidence | Core |
 | [better-coding-audit](skills/better-coding-audit/SKILL.md) | Assess risks, technical debt and repair priorities; reconcile repeat audits | Core |
 | [better-coding-debug](skills/better-coding-debug/SKILL.md) | Diagnose uncertain failures and test explanations before patching | Optional |
@@ -25,6 +25,11 @@ useful additions drive the revision; shorter files are not the success criterion
 Each skill works independently. Orientation and verification live inside the work
 that needs them. There is no session boot, compulsory chain, recurring activation
 banner or requirement to reload every skill before every package.
+
+**Workflow is the implementation skill.** Give it a coding request or an existing
+plan. It inspects the current state, selects the next task, writes and integrates
+code, runs checks, fixes failures and continues through completion. Its detailed
+engineering guidance is arranged under those execution steps.
 
 ## Quick start
 
@@ -71,6 +76,8 @@ were also requested. Publishing, merging and deployment follow actual authorizat
 
 - Detailed architecture, security, correctness, test-quality and audit checklists
   remain in the main skills; ten references add conditional examples and procedures.
+- Workflow leads the actual implementation through seven working steps, including
+  resuming partially completed plans and verifying the integrated result.
 - Community ideas are mapped to concrete instructions, with adaptations explained.
 - Audits include technical-debt categories, effort/risk/compound effect, quick wins
   and an ordered refactoring roadmap, plus stable IDs for repeat audits.

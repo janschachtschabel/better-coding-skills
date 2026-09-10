@@ -9,9 +9,9 @@
   },
   "after_all_entrypoints": {
     "files": 6,
-    "utf8_bytes": 119430,
-    "whitespace_words": 17141,
-    "lines": 2387
+    "utf8_bytes": 126190,
+    "whitespace_words": 18147,
+    "lines": 2463
   },
   "before_four_core_entrypoints": {
     "files": 4,
@@ -21,9 +21,9 @@
   },
   "after_four_core_entrypoints": {
     "files": 4,
-    "utf8_bytes": 79844,
-    "whitespace_words": 11395,
-    "lines": 1644
+    "utf8_bytes": 86604,
+    "whitespace_words": 12401,
+    "lines": 1720
   },
   "after_references_if_all_loaded": {
     "files": 10,
@@ -33,8 +33,8 @@
   },
   "after_complete_skill_markdown": {
     "files": 16,
-    "utf8_bytes": 140750,
-    "whitespace_words": 20212,
-    "lines": 2761
+    "utf8_bytes": 147510,
+    "whitespace_words": 21218,
+    "lines": 2837
   }
 }

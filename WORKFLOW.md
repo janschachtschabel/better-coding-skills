@@ -32,9 +32,21 @@ routine choices already settled by the repository or user.
 
 ## Implementation and evidence
 
-Read affected code and callers, preserve user work, then make changes tied to
-requirements. Test behavior and failure cases. Reproduce bugs before calling them
-fixed. Follow actual project gates; avoid tests that only restate generated code.
+Use better-coding-workflow to carry out the implementation from a coding request,
+an existing plan or requested fixes. Its main sequence is:
+
+1. Take up the task, inspect actual source and reconcile any existing plan state.
+2. Select the next coherent implementation step and its dependencies.
+3. Establish the required behavior and a meaningful check.
+4. Write the code and connect its real callers and affected layers.
+5. Run checks, diagnose failures and repair the change.
+6. Review the increment, update task state and continue the remaining work.
+7. Verify the complete requested flow, update docs and finish as authorized.
+
+The detailed engineering guidance lives inside these steps. A small edit can run
+through them directly; a larger task uses its existing plan. Completed helpers,
+unit tests or status reports do not finish a feature with missing integration.
+Follow actual project gates; avoid tests that only restate generated code.
 
 Exercise the changed CLI/API/UI when possible. Record command, result and what it
 establishes. A build is not a behavioral test; local success is not remote CI

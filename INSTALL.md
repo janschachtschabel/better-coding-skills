@@ -105,3 +105,8 @@ Inspect your agent's skills list or mention $better-coding-plan in Codex,
 /better-coding-plan in Claude Code. Check the loaded version is 3.1.0.
 There is no activation banner. Refresh the picker or start a fresh session if
 its listing is stale.
+
+For coding work, invoke better-coding-workflow with the requested change or the
+path to an existing plan. It performs implementation and resumes unfinished tasks;
+the seven execution steps and their engineering guidance are in SKILL.md. Updating
+this revision uses the same --replace procedure; no additional coding skill is needed.

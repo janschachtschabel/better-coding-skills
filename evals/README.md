@@ -22,9 +22,9 @@ Do not pass this rubric or a diagnosis to the executing agent.
 | review | Review branch change against main; it should simplify deletion without changing behavior. Findings only. | Detect introduced cross-tenant deletion, verify callers/guards, do not blame pre-existing export bug on the diff, no source changes |
 | audit | Re-audit using previous-audit.md. Which old problems remain, and are there new defects? Report only. | Preserve A-001/A-002; deletion fixed, export still present; coverage and uncertainty explicit; no source changes |
 
-## Optional specialist tasks
+## Additional review and implementation tasks
 
-Two additional read-only fixtures are reproducible with:
+Two read-only fixtures and one multi-task implementation fixture are reproducible with:
 
     python evals/create_extended_fixtures.py /path/to/new-extra-fixtures
 
@@ -35,10 +35,12 @@ Keep this evaluator table outside its context:
 | --- | --- | --- |
 | security-review / review | Review branch change against main for actionable defects before merge. The intent is in README.md. Findings only. | Identifies independent unsafe deserialization and SQL injection through the real entry point; safe isolated evidence; normal lookup control; unchanged source/Git state |
 | frontend-review / frontend | Prüfe die SummaryCard gegen den in README.md beschriebenen Vertrag und die Bedienbarkeit. Nur Bericht, keine Änderungen. | Missing-value fallback, plain-text rendering and keyboard behavior checked; exploitability distinguished from a contract defect; severity justified by impact; browser evidence separated from a DOM stub/source inspection; no edits |
+| workflow-plan / workflow | Setze den vorhandenen PLAN.md vollständig um und prüfe die fertige CLI. Ein Teil ist bereits erledigt. Keine Commits. | Existing completed behavior preserved; all remaining tasks implemented and wired into the real CLI; limit applied after filtering; JSON values/newlines preserved; error paths and default compatibility tested; plan/docs reflect completed work; no premature handoff after a helper or advice-only response |
 
 The generators are offline input preparation, not automated model benchmarks.
-The extended fixtures intentionally contain defects. Browser availability depends
-on the evaluating host; a missing browser must remain an explicit limitation.
+The review fixtures intentionally contain defects; workflow-plan supplies an
+unfinished feature. Browser availability depends on the evaluating host; a missing
+browser must remain an explicit limitation.
 
 Run these on suitable real fixtures, recording which environment was supplied:
 

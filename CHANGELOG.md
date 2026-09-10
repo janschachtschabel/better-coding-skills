@@ -2,6 +2,9 @@
 
 ## 3.1.0 — 2026-09-10
 
+- Structure workflow around seven actual implementation steps; retain engineering
+  guidance within them and make plan resumption, code/caller integration, failure
+  repair and completion of all requested tasks explicit.
 - Correct the initial v3 interpretation: restore detailed v2 engineering guidance
   and improve it through an explicit community comparison, without a shortening target.
 - Restore architecture/nonfunctional planning, security/correctness/performance review,

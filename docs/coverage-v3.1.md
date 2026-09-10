@@ -47,7 +47,7 @@ Ziel: [better-coding-workflow](../skills/better-coding-workflow/SKILL.md).
 
 | Anweisungen aus v2 | Behandlung in v3.1 |
 | --- | --- |
-| Verstehen, Planen, Implementieren, Prüfen, Diff lesen, Dokumentation aktualisieren | Erhalten als durchgängiger Arbeitsablauf. |
+| Verstehen, Planen, Implementieren, Prüfen, Diff lesen, Dokumentation aktualisieren | Sieben konkrete Ausführungsschritte führen die Coding-Arbeit; Fachregeln stehen im jeweils passenden Schritt. |
 | Kleinste passende Änderung, YAGNI, bestehende Helfer und Bibliotheken wiederverwenden | Erhalten; Sicherheits- und Qualitätsanforderungen dürfen nicht wegrationalisiert werden. |
 | Proaktive Modularisierung, zusammengehörige Funktionen, klare Verantwortlichkeiten | Erhalten; Zeilen-/Parameterzahlen sind Hinweise zur Untersuchung, keine automatischen Defekte. |
 | Abhängigkeiten prüfen, keine erfundenen Pakete/APIs, Quellen und Versionen lesen | Erhalten; vorhandene Projektlösung vor zusätzlicher Abhängigkeit prüfen. |
@@ -63,6 +63,16 @@ Ziel: [better-coding-workflow](../skills/better-coding-workflow/SKILL.md).
 Neu bzw. erweitert: [API-/MCP-/LLM-Verträge](../skills/better-coding-workflow/references/contracts.md),
 [Projektorientierung und Artefaktabgleich](../skills/better-coding-workflow/references/project-context.md),
 [Sitzungsübergabe](../skills/better-coding-workflow/references/handoff.md).
+
+Die Workflow-Nachbesserung innerhalb v3.1 behebt eine zusätzliche Schwäche der
+ersten Korrektur: Ein knapper Ablauf über einer langen Regelliste erklärte die
+praktische Ausführung zu wenig. Die Rolle war in v2 und v3.1 weiterhin Umsetzung;
+die Anleitung führt nun ausdrücklich durch diese Arbeit. Neu konkretisiert sind
+das Übernehmen eines teilweise erledigten Plans, die Auswahl abhängiger Aufgaben,
+das Schreiben und Anbinden des Codes, Fehlerbehebung und Fortsetzung bis zum
+vollständigen Nutzerziel. Die früheren 13 Fachabschnitte sind den sieben Phasen
+zugeordnet; ihre Substanz wurde dabei erhalten. Der unbedingte Commit im TDD-Ablauf
+ist an vorhandene Autorisierung und einen sinnvollen Abschluss gebunden.
 
 ## Review
 

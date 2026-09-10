@@ -11,6 +11,12 @@ project exploration, requested project-instruction setup and cross-artifact chec
 Core security/test/audit requirements are in the main bodies, not hidden behind
 optional references. The v2-to-v3 structure changes below still apply.
 
+The workflow follow-up within v3.1 makes implementation its explicit organizing
+principle: seven working steps replace the top-level rule list. Detailed guidance
+is retained under the relevant step, with concrete plan resumption, task execution,
+caller integration, failure repair and continuation through the requested scope.
+Update the same better-coding-workflow folder; this does not add another skill.
+
 v3 simplifies the collection. Core command names stay the same.
 The default installer profile changes from ten skills to four.
 
