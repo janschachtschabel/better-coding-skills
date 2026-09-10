@@ -4,6 +4,29 @@ All notable changes to this skill set are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] — 2026-09-10
+
+### Changed
+- Rebuild around four independently usable core skills; debug/frontend optional.
+- Keep conditional detail in nine references.
+- Integrate orientation, evidence and self-review into actual work.
+- Replace complete code in plans, line-count rules, blanket TDD/i18n, repeated
+  reloads and default audit scores with task-specific decisions.
+- Share P0–P3 severity across review/audit; reconcile prior audit findings.
+- Default installer profile is core; native targets select only that agent.
+- Unify shell/PowerShell wrappers around a dependency-free Python installer.
+
+### Added
+- UI component contracts, API/MCP boundaries and continuity guidance.
+- Selective install, dry-run, backed-up replacement and retired-skill migration.
+- YAML/reference validation, installer tests, CI and behavior exercises.
+- Dated research, migration notes and recorded validation limits.
+- Full Apache-2.0 license text matching the previously declared license.
+
+### Removed
+- Separate start, orient, verify and help skills; useful behavior is integrated.
+- Stale committed ZIP; the selected branch/commit is the distribution source.
+
 ## [2.12.1] — 2026-07-11
 
 Tooling/docs-only release (no skill changes).

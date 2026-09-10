@@ -1,0 +1,40 @@
+{
+  "baseline": "ec5fa46bd3632c8e040b8160b1059f7acf47be31",
+  "method": "UTF-8 text with normalized newlines; whitespace-split words; not model tokens",
+  "before_all_entrypoints": {
+    "files": 10,
+    "utf8_bytes": 157684,
+    "whitespace_words": 23617,
+    "lines": 3527
+  },
+  "after_all_entrypoints": {
+    "files": 6,
+    "utf8_bytes": 21906,
+    "whitespace_words": 3109,
+    "lines": 413
+  },
+  "before_four_core_entrypoints": {
+    "files": 4,
+    "utf8_bytes": 78007,
+    "whitespace_words": 11527,
+    "lines": 1799
+  },
+  "after_four_core_entrypoints": {
+    "files": 4,
+    "utf8_bytes": 14990,
+    "whitespace_words": 2157,
+    "lines": 282
+  },
+  "after_references_if_all_loaded": {
+    "files": 9,
+    "utf8_bytes": 16671,
+    "whitespace_words": 2415,
+    "lines": 298
+  },
+  "after_complete_skill_markdown": {
+    "files": 15,
+    "utf8_bytes": 38577,
+    "whitespace_words": 5524,
+    "lines": 711
+  }
+}

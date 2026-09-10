@@ -1,150 +1,107 @@
-# Install
+# Install and update
 
-Each skill is a folder with a `SKILL.md`. Drop the folders into the directory
-your agent scans. Per-project (committed, shared with the team) or global
-(all coding sessions on the machine).
+Use Python 3.8+ from a checkout of the desired branch/version. Installation uses
+only the standard library. PyYAML is needed only for contributor validation.
 
-**Step-by-step guides per tool** (install → verify → first boot →
-troubleshooting):
+## Select a destination
+
+    python install.py --project /path/to/project --targets codex
+    python install.py --global --targets claude
+
+Default: **plan, workflow, review and audit**.
+Use --profile all for all six, or --skills debug frontend to select skills.
+Short and complete names work. Profiles and explicit skill lists are alternatives.
+
+| Target | Project directory | Local user directory |
+| --- | --- | --- |
+| claude | .claude/skills/ | ~/.claude/skills/ |
+| codex | .agents/skills/ | ~/.agents/skills/ |
+| cursor | .cursor/skills/ | ~/.cursor/skills/ |
+| windsurf | .windsurf/skills/ | ~/.codeium/windsurf/skills/ |
+| standard (default) | Claude + Codex directories | Claude + Codex directories |
+| all | All four native directories | All four native directories |
+
+Some hosts also discover another host's directories, so standard or all may
+create duplicate listings. Prefer one target and inspect global/project copies.
+Do not rely on a universal precedence rule.
+
+These are local installations. They do not automatically install personal skills
+in a hosted ChatGPT account or transfer user folders to remote agents.
+Use the remote host's installation flow or repository-scoped skills as supported.
+
 [Claude Code](docs/install/claude-code.md) ·
-[OpenAI Codex](docs/install/openai-codex.md) ·
-[Windsurf/Devin](docs/install/windsurf.md) ·
-[Cursor](docs/install/cursor.md)
+[Codex](docs/install/openai-codex.md) ·
+[Cursor](docs/install/cursor.md) ·
+[Windsurf](docs/install/windsurf.md)
 
-## Automated (covers Claude Code, Codex, Cursor, Windsurf)
+## Preview and update
 
-**One file, any OS** (Linux/macOS/Windows, Python 3.8+) — interactive, or
-non-interactive with flags:
+    python install.py --project /path/to/project --targets codex --dry-run
+    python install.py --project /path/to/project --targets codex --replace --dry-run
+    python install.py --project /path/to/project --targets codex --replace
 
-```bash
-python install.py                       # interactive (scope + targets)
-python install.py --yes                 # global, standard targets
-python install.py --project --yes       # current project
-python install.py --targets all --yes   # also fill Windsurf/Cursor native dirs
-```
+Identical skills are unchanged. Differing files cause an error before any planned
+skill is written unless --replace is supplied. --yes selects global defaults for
+an omitted scope; it does **not** grant replacement permission.
 
-No Python? Use the shell-native scripts instead:
+Each replacement is staged first. The old folder moves to a uniquely named
+backup under the agent directory's better-coding-backups folder, outside skills.
+The installer prints its path. If publishing a replacement fails, the installer
+restores that skill's old folder. A disk failure can leave earlier skills in a
+multi-skill run updated; inspect the printed results before retrying.
+Unrelated skills are preserved.
 
-```bash
-./install.sh              # global          (macOS/Linux/Git Bash)
-./install.sh --project    # current project
-```
+Symlinked managed destination directories and skill targets are rejected;
+the installer does not follow them to replace files elsewhere.
 
-```powershell
-.\install.ps1             # global          (Windows PowerShell)
-.\install.ps1 -Project    # current project
-```
+## Migrate from v2
 
-All installers fill `.claude/skills` + `.agents/skills`; together those are
-read by all four tools. Restart the tool afterwards.
+    python install.py --project /path/to/project --targets codex --replace --migrate-retired --dry-run
+    python install.py --project /path/to/project --targets codex --replace --migrate-retired
 
-## Claude Code
+Explicit migration moves better-coding-start, better-coding-orient,
+better-coding-verify and better-coding-help to backups, preserving custom content.
+Run it for each location where you installed v2.
 
-```bash
-# per project
-mkdir -p .claude/skills && cp -r skills/* .claude/skills/
-# global
-mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
-```
+A core installation does not remove existing debug/frontend skills.
+To update those too, add --profile all. To disable them, move their folders
+outside all scanned directories. Review project instructions for old boot/reload
+rules using the [migration guide](docs/migration-v3.md).
+The installer does not rewrite CLAUDE.md or AGENTS.md.
 
-Auto-triggers on matching tasks; or invoke explicitly, e.g. `/better-coding-plan`.
-First-time creation of the top-level skills dir needs a Claude Code restart.
+## Platform wrappers
 
-## OpenAI Codex CLI (v0.76.0+)
+Bash forwards the same options:
 
-```bash
-# per project (highest priority)
-mkdir -p .agents/skills && cp -r skills/* .agents/skills/
-# global
-mkdir -p ~/.agents/skills && cp -r skills/* ~/.agents/skills/
-```
+    bash install.sh --project /path/to/project --targets codex --profile core
 
-Codex invokes implicitly when a prompt matches the description.
+PowerShell preserves -Project/-Path and supports selection:
 
-## Cursor
+    .\install.ps1 -Project -Path "C:\work\app" -Targets codex -Profile core -DryRun
+    .\install.ps1 -Project -Path "C:\work\app" -Targets codex -Replace -MigrateRetired
+    .\install.ps1 -Global -Targets claude -Skills debug,frontend
 
-```bash
-# per project
-mkdir -p .cursor/skills && cp -r skills/* .cursor/skills/
-# global
-mkdir -p ~/.cursor/skills && cp -r skills/* ~/.cursor/skills/
-```
+Alternatively run python install.py directly on every platform.
+No arguments prompts for scope in an interactive terminal; automation must
+supply a scope or --yes (global). Python must already be installed.
 
-Cursor also natively reads `.agents/skills/`, `~/.agents/skills/`, and (for
-backwards compatibility) `.claude/skills/` — if you used the install script,
-no extra copy is needed. Invoke via `/` in Agent chat, or automatically.
+## Manual installation, recovery and removal
 
-## Windsurf (Cascade)
+Copy each selected **whole skill folder**, including references, to the chosen
+directory. Use four core folders or all six; do not copy just SKILL.md.
+Back up an existing version before replacing it.
 
-```bash
-# per project
-mkdir -p .windsurf/skills && cp -r skills/* .windsurf/skills/
-# global
-mkdir -p ~/.codeium/windsurf/skills && cp -r skills/* ~/.codeium/windsurf/skills/
-```
+To restore a backup, move the current skill outside discovery, then move the
+printed backup's skill folder back to the same destination. Inspect its contents
+first. Backup folders remain until you choose to remove them.
 
-Windsurf also natively reads `.agents/skills/` and `~/.agents/skills/` (and
-`.claude/skills/` when Claude-config reading is enabled) — if you used the
-install script, no extra copy is needed. Invoke via `@skill-name` mention, or
-automatically. Slash commands are reserved for Windsurf Workflows, not skills.
+To uninstall, move only this collection's selected folders outside the host's
+scanned directories. Do not delete the shared skills directory. Check project and
+local user installations if old skills still appear.
 
-## Other agents
+## Confirm availability
 
-The format is the open Agent Skills standard — consult the agent's docs for
-its skills directory. `name` and `description` work everywhere; unrecognized
-frontmatter fields are safely ignored.
-
-## Verify a skill loads
-
-- **Claude Code:** run `/help` and confirm the `better-coding-*` commands appear.
-- **Codex:** run `/skills` or type `$` — the skills should be listed.
-- **Cursor:** type `/` in Agent chat and search for `better-coding`.
-- **Windsurf:** type `@better-coding` — the skills should be offered.
-- **All tools:** give a matching prompt ("plan a new feature") and look for the
-  activation line (the line starting with `▸` and the skill name).
-
-## Update
-
-`git pull` (if tracked as a repo) or replace the skill folders. Changes to
-`SKILL.md` are picked up within the session on Claude Code.
-
-## Priority
-
-Your `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` override skills. Project-level
-skills override global ones of the same name.
-
-## Uninstall
-
-Remove the skill folders from your agent's skills directory:
-
-```bash
-# Claude Code per project
-rm -rf .claude/skills/better-coding-*
-# Claude Code global
-rm -rf ~/.claude/skills/better-coding-*
-# Codex per project
-rm -rf .agents/skills/better-coding-*
-# Codex global
-rm -rf ~/.agents/skills/better-coding-*
-# Cursor
-rm -rf .cursor/skills/better-coding-* ~/.cursor/skills/better-coding-*
-# Windsurf
-rm -rf .windsurf/skills/better-coding-* ~/.codeium/windsurf/skills/better-coding-*
-```
-
-## Optional: hard re-invocation gate (Claude Code only)
-
-The set keeps the "re-invoke /better-coding-workflow before each coding
-package" rule advisory (skill text + the constitution block that
-/better-coding-start writes). If you want deterministic enforcement, Claude
-Code hooks can provide it — e.g. a UserPromptSubmit hook that appends a
-reminder when a prompt looks like implementation work. Hooks are
-harness-specific and deliberately not part of the portable set; see the Claude
-Code hooks documentation.
-
-## Duplicate listings
-
-Cursor and Windsurf read several skill directories at once. If a tool shows a
-skill twice (e.g. from both `.claude/skills/` and `.agents/skills/`), delete
-the copy in one of the two directories — the tools do not merge same-name
-skills.
+Inspect your agent's skills list or mention $better-coding-plan in Codex,
+/better-coding-plan in Claude Code. Check the loaded version is 3.0.0.
+There is no activation banner. Refresh the picker or start a fresh session if
+its listing is stale.

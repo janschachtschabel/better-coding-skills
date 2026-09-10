@@ -1,0 +1,75 @@
+{
+  "checked_on": "2026-09-10",
+  "metric": "GitHub repository stargazers_count; not skill installations",
+  "repositories": [
+    {
+      "branch": "main",
+      "forks": 25435,
+      "license": "MIT",
+      "repo": "obra/superpowers",
+      "stars": 284395,
+      "url": "https://github.com/obra/superpowers"
+    },
+    {
+      "branch": "main",
+      "forks": 21764,
+      "license": "MIT",
+      "repo": "mattpocock/skills",
+      "stars": 258383,
+      "url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "branch": "main",
+      "forks": 20776,
+      "repo": "anthropics/skills",
+      "stars": 175551,
+      "url": "https://github.com/anthropics/skills"
+    },
+    {
+      "branch": "main",
+      "forks": 7173,
+      "license": "MIT",
+      "repo": "DietrichGebert/ponytail",
+      "stars": 134208,
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "branch": "main",
+      "forks": 2741,
+      "repo": "vercel-labs/agent-skills",
+      "stars": 31027,
+      "url": "https://github.com/vercel-labs/agent-skills"
+    },
+    {
+      "branch": "main",
+      "forks": 1796,
+      "repo": "openai/skills",
+      "stars": 26824,
+      "url": "https://github.com/openai/skills"
+    },
+    {
+      "branch": "main",
+      "forks": 604,
+      "license": "CC-BY-SA-4.0",
+      "repo": "trailofbits/skills",
+      "stars": 7030,
+      "url": "https://github.com/trailofbits/skills"
+    },
+    {
+      "branch": "main",
+      "forks": 240,
+      "license": "MIT",
+      "repo": "lackeyjb/playwright-skill",
+      "stars": 3113,
+      "url": "https://github.com/lackeyjb/playwright-skill"
+    },
+    {
+      "branch": "main",
+      "forks": 274,
+      "license": "NOASSERTION",
+      "repo": "vercel/ai-elements",
+      "stars": 2425,
+      "url": "https://github.com/vercel/ai-elements"
+    }
+  ]
+}

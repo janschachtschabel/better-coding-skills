@@ -1,32 +1,38 @@
-# Install the better-coding skills for Claude Code, OpenAI Codex, Cursor, and Windsurf.
-#
-# Installs into BOTH .claude/skills and .agents/skills — together these two
-# locations are read by all four tools:
-#   .claude/skills  -> Claude Code (also read by Cursor and Windsurf)
-#   .agents/skills  -> OpenAI Codex, Cursor, Windsurf
-#
-# Usage:
-#   .\install.ps1                    # global: available in ALL coding sessions
-#   .\install.ps1 -Project           # project only (current directory)
-#   .\install.ps1 -Project -Path X   # project only (directory X)
+# Thin wrapper for install.py; legacy -Project/-Path remain supported.
 param(
     [switch]$Project,
-    [string]$Path = "."
+    [string]$Path = ".",
+    [switch]$Global,
+    [ValidateSet("claude", "codex", "cursor", "windsurf", "standard", "all")]
+    [string]$Targets = "standard",
+    [ValidateSet("core", "all")]
+    [string]$Profile = "core",
+    [string[]]$Skills,
+    [switch]$Replace,
+    [switch]$MigrateRetired,
+    [switch]$DryRun,
+    [switch]$Yes
 )
 $ErrorActionPreference = "Stop"
-
-$src = Join-Path $PSScriptRoot "skills"
-if (-not (Test-Path $src)) { throw "skills/ not found next to install.ps1 - run from the repo root" }
-
-$base = if ($Project) { (Resolve-Path $Path).Path } else { $HOME }
-
-foreach ($rel in @(".claude\skills", ".agents\skills")) {
-    $dest = Join-Path $base $rel
-    New-Item -ItemType Directory -Force $dest | Out-Null
-    Copy-Item -Recurse -Force (Join-Path $src "*") $dest
-    Write-Host "installed -> $dest"
+if ($Project -and $Global) { throw "Choose -Project or -Global." }
+if ($Skills -and $PSBoundParameters.ContainsKey("Profile")) {
+    throw "Choose -Skills or -Profile."
 }
-
-Write-Host ""
-Write-Host "Done. Restart your coding tool (or start a new session) to pick up the skills."
-Write-Host "Verify: ask 'how do the better-coding skills work?' - /better-coding-help should load."
+$pythonCommand = Get-Command python -ErrorAction SilentlyContinue
+$prefixArgs = @()
+if (-not $pythonCommand) {
+    $pythonCommand = Get-Command py -ErrorAction SilentlyContinue
+    $prefixArgs = @("-3")
+}
+if (-not $pythonCommand) { throw "Python 3.8+ is required." }
+$installerArgs = @((Join-Path $PSScriptRoot "install.py"), "--targets", $Targets)
+if ($Skills) { $installerArgs += @("--skills") + $Skills }
+else { $installerArgs += @("--profile", $Profile) }
+if ($Project) { $installerArgs += @("--project", $Path) }
+if ($Global) { $installerArgs += "--global" }
+if ($Replace) { $installerArgs += "--replace" }
+if ($MigrateRetired) { $installerArgs += "--migrate-retired" }
+if ($DryRun) { $installerArgs += "--dry-run" }
+if ($Yes) { $installerArgs += "--yes" }
+& $pythonCommand.Source @prefixArgs @installerArgs
+exit $LASTEXITCODE

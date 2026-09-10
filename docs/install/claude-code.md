@@ -1,78 +1,30 @@
-# Installing the better-coding skills — Claude Code
+# Claude Code
 
-Applies to the Claude Code CLI, the desktop app, and the IDE extensions.
+From the selected version of this repository:
 
-## Where skills live
+    python install.py --project /path/to/project --targets claude --dry-run
+    python install.py --project /path/to/project --targets claude
 
-| Scope | Path | Effect |
-|-------|------|--------|
-| Global | `~/.claude/skills/` | Available in **every** project and session |
-| Project | `<repo>/.claude/skills/` | Only this repo; commit to share with the team |
+For your local user, replace --project DIR with --global.
+The core profile installs plan, workflow, review and audit.
+Use --profile all for all six or --skills debug frontend for selected additions.
 
-On Windows, `~` is `C:\Users\<name>`.
+| Scope | Location |
+| --- | --- |
+| Project | .claude/skills/ |
+| Local user | ~/.claude/skills/ |
 
-## Option A — automated (recommended)
+On Windows, use the corresponding directory under your Windows user profile.
+These paths describe local discovery; remote/account installations may differ.
 
-From the repo root:
+Check the skills picker and invoke /better-coding-plan with a planning request.
+No boot or activation marker is required. Avoid duplicate copies; do not assume
+another host's precedence rules apply.
 
-```bash
-# macOS / Linux / Git Bash
-./install.sh              # global
-./install.sh --project    # current project only
-```
+Updates use --replace; v2 removal from discovery also uses --migrate-retired.
+Both support --dry-run and preserve backups outside the skill directory.
 
-```powershell
-# Windows PowerShell
-.\install.ps1             # global
-.\install.ps1 -Project    # current project only
-```
+[Installer options and recovery](../../INSTALL.md) ·
+[Migration](../migration-v3.md) · [Official documentation](https://code.claude.com/docs/en/skills)
 
-Or, one file on any OS (Python 3.8+): `python install.py` (interactive) /
-`python install.py --yes` (global, non-interactive).
-
-The script also fills `.agents/skills/` so Codex, Cursor, and Windsurf are
-covered by the same run.
-
-## Option B — manual
-
-```bash
-# global
-mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
-# project
-mkdir -p .claude/skills && cp -r skills/* .claude/skills/
-```
-
-## Verify
-
-1. Restart Claude Code (required the first time the skills folder is created).
-2. Run `/help` — the `better-coding-*` commands should be listed.
-3. Give a matching prompt ("plan a new feature") and look for the activation
-   line: `▸ better-coding-plan active — …`
-
-## First boot
-
-Run `/better-coding-start` once in your project. It loads the workflow,
-detects the host (writes `CLAUDE.md` here), asks before adding a durable
-`## Coding workflow` block plus optional project info, and offers minimal
-scaffolding in fresh folders.
-
-## Update / uninstall
-
-```bash
-# update: re-run the installer, or
-cp -r skills/* ~/.claude/skills/
-# uninstall
-rm -rf ~/.claude/skills/better-coding-*
-```
-
-## Troubleshooting
-
-- **Commands missing in `/help`** — restart Claude Code; verify the folders
-  contain a `SKILL.md` each (`ls ~/.claude/skills/better-coding-plan/`).
-- **Skill doesn't trigger automatically** — invoke it explicitly once
-  (`/better-coding-plan`); check that project instructions don't override it.
-- **Project vs global conflict** — a project-level skill of the same name
-  wins over the global one.
-- **Hard re-invocation gate (optional)** — Claude Code hooks can enforce the
-  "reload workflow before each package" rule deterministically; see
-  [INSTALL.md](../../INSTALL.md).
+Paths checked against official documentation on 2026-09-10.

@@ -1,0 +1,64 @@
+{
+  "date": "2026-09-10",
+  "initial_rubric_matches": 12,
+  "cases": 14,
+  "note": "Two acceptable alternatives added to rubric after inspecting ambiguity; no rerun.",
+  "observed": [
+    {
+      "id": "plan-only",
+      "primary": "better-coding-plan"
+    },
+    {
+      "id": "implement",
+      "primary": "better-coding-workflow"
+    },
+    {
+      "id": "diff-review",
+      "primary": "better-coding-review"
+    },
+    {
+      "id": "repeat-audit",
+      "primary": "better-coding-audit"
+    },
+    {
+      "id": "uncertain-bug",
+      "primary": "better-coding-debug"
+    },
+    {
+      "id": "component",
+      "primary": "better-coding-frontend"
+    },
+    {
+      "id": "tiny-edit",
+      "primary": "none"
+    },
+    {
+      "id": "concept",
+      "primary": "none"
+    },
+    {
+      "id": "install-help",
+      "primary": "none"
+    },
+    {
+      "id": "ui-review",
+      "primary": "better-coding-frontend"
+    },
+    {
+      "id": "german-audit",
+      "primary": "better-coding-audit"
+    },
+    {
+      "id": "german-plan-build",
+      "primary": "better-coding-workflow"
+    },
+    {
+      "id": "unrelated",
+      "primary": "none"
+    },
+    {
+      "id": "known-fix",
+      "primary": "better-coding-workflow"
+    }
+  ]
+}

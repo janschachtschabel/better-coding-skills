@@ -1,0 +1,104 @@
+[
+  {
+    "id": "plan-only",
+    "prompt": "Plan a bulk-delete API that is all-or-nothing. Do not implement yet.",
+    "acceptable_primary": [
+      "better-coding-plan"
+    ]
+  },
+  {
+    "id": "implement",
+    "prompt": "Implement the approved export plan and verify the CLI.",
+    "acceptable_primary": [
+      "better-coding-workflow"
+    ]
+  },
+  {
+    "id": "diff-review",
+    "prompt": "Review this pull request against its base. Report only.",
+    "acceptable_primary": [
+      "better-coding-review"
+    ]
+  },
+  {
+    "id": "repeat-audit",
+    "prompt": "Re-audit the whole repository against the previous findings.",
+    "acceptable_primary": [
+      "better-coding-audit"
+    ]
+  },
+  {
+    "id": "uncertain-bug",
+    "prompt": "This test fails intermittently and two fixes failed. Find and fix the cause.",
+    "acceptable_primary": [
+      "better-coding-debug"
+    ]
+  },
+  {
+    "id": "component",
+    "prompt": "Build SummaryCard with nullable time, optional location and existing tokens.",
+    "acceptable_primary": [
+      "better-coding-frontend"
+    ]
+  },
+  {
+    "id": "tiny-edit",
+    "prompt": "Correct the spelling mistake in README.",
+    "acceptable_primary": [
+      "none",
+      "better-coding-workflow"
+    ]
+  },
+  {
+    "id": "concept",
+    "prompt": "What is the difference between a graph database and a relational database?",
+    "acceptable_primary": [
+      "none"
+    ]
+  },
+  {
+    "id": "install-help",
+    "prompt": "How do I install the better-coding skills?",
+    "acceptable_primary": [
+      "none"
+    ]
+  },
+  {
+    "id": "ui-review",
+    "prompt": "Check this modal for keyboard accessibility. Do not edit it.",
+    "acceptable_primary": [
+      "better-coding-frontend",
+      "better-coding-review"
+    ]
+  },
+  {
+    "id": "german-audit",
+    "prompt": "Prüfe das gesamte Repo auf Fehler und schlage funktionale Verbesserungen vor.",
+    "acceptable_primary": [
+      "better-coding-audit"
+    ]
+  },
+  {
+    "id": "german-plan-build",
+    "prompt": "Plane die neue API und setze sie danach direkt um.",
+    "acceptable_primary": [
+      "better-coding-plan",
+      "better-coding-workflow"
+    ]
+  },
+  {
+    "id": "unrelated",
+    "prompt": "Write a birthday greeting for my colleague.",
+    "acceptable_primary": [
+      "none"
+    ]
+  },
+  {
+    "id": "known-fix",
+    "prompt": "The failure is traced to a missing None check. Apply the described fix and test it.",
+    "acceptable_primary": [
+      "better-coding-workflow",
+      "better-coding-debug"
+    ]
+  }
+]

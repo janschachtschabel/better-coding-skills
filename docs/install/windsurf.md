@@ -1,76 +1,30 @@
-# Installing the better-coding skills — Windsurf (Cascade / Devin Desktop)
+# Windsurf / Cascade
 
-Applies to the Windsurf editor's Cascade agent. Windsurf docs now live under
-docs.devin.ai (Cognition); skills work the same way.
+From the selected version of this repository:
 
-## Where skills live
+    python install.py --project /path/to/project --targets windsurf --dry-run
+    python install.py --project /path/to/project --targets windsurf
 
-| Scope | Path | Effect |
-|-------|------|--------|
-| Global | `~/.codeium/windsurf/skills/` | Every workspace on the machine |
-| Global (cross-agent) | `~/.agents/skills/` | Also read natively by Windsurf |
-| Project | `<repo>/.windsurf/skills/` | Only this repo; commit to share |
-| Project (cross-agent) | `<repo>/.agents/skills/` | Also read natively |
+For your local user, replace --project DIR with --global.
+The core profile installs plan, workflow, review and audit.
+Use --profile all for all six or --skills debug frontend for selected additions.
 
-Windsurf additionally reads `.claude/skills/` when "Claude Code config
-reading" is enabled. On Windows, `~` is `C:\Users\<name>`.
+| Scope | Location |
+| --- | --- |
+| Project | .windsurf/skills/ |
+| Local user | ~/.codeium/windsurf/skills/ |
 
-## Option A — automated (recommended)
+On Windows, use the corresponding directory under your Windows user profile.
+These paths describe local discovery; remote/account installations may differ.
 
-The repo's installer fills `.agents/skills/`, which Windsurf reads natively —
-no Windsurf-specific copy needed:
+Check the skills picker and invoke @better-coding-plan with a planning request.
+No boot or activation marker is required. Avoid duplicate copies; do not assume
+another host's precedence rules apply.
 
-```bash
-./install.sh              # global (macOS / Linux / Git Bash)
-```
+Updates use --replace; v2 removal from discovery also uses --migrate-retired.
+Both support --dry-run and preserve backups outside the skill directory.
 
-```powershell
-.\install.ps1             # global (Windows PowerShell)
-```
+[Installer options and recovery](../../INSTALL.md) ·
+[Migration](../migration-v3.md) · [Official documentation](https://docs.devin.ai/desktop/cascade/skills)
 
-Or, one file on any OS (Python 3.8+): `python install.py` (interactive) /
-`python install.py --yes` (global, non-interactive).
-
-## Option B — manual (Windsurf-native locations)
-
-```bash
-# global
-mkdir -p ~/.codeium/windsurf/skills && cp -r skills/* ~/.codeium/windsurf/skills/
-# project
-mkdir -p .windsurf/skills && cp -r skills/* .windsurf/skills/
-```
-
-## Verify
-
-1. Restart Windsurf or start a new Cascade session.
-2. Type `@better-coding` in Cascade — the skills should be offered as
-   mentions. (Skills do **not** use slash commands in Windsurf; `/` is
-   reserved for Workflows.)
-3. Give a matching prompt ("plan a new feature") and look for the activation
-   line: `▸ better-coding-plan active — …`
-
-## First boot
-
-Mention `@better-coding-start` once in your project. It loads the workflow,
-detects the host (writes `AGENTS.md` here), asks before adding a durable
-`## Coding workflow` block plus optional project info, and offers minimal
-scaffolding in fresh folders.
-
-## Update / uninstall
-
-```bash
-# update: re-run the installer, or replace the folders
-# uninstall (remove whichever copies you created)
-rm -rf ~/.codeium/windsurf/skills/better-coding-* ~/.agents/skills/better-coding-*
-```
-
-## Troubleshooting
-
-- **Skills not offered on `@`** — restart Windsurf; confirm the folder layout
-  (`<dir>/better-coding-plan/SKILL.md`, exact filename).
-- **Skills listed twice** — Windsurf reads several locations at once
-  (`~/.codeium/windsurf/skills`, `~/.agents/skills`, optionally
-  `~/.claude/skills`). Delete the duplicate copy in one location; the tools do
-  not merge same-name skills.
-- **Older Windsurf versions** — if `.agents/skills` isn't picked up, use the
-  Windsurf-native paths from Option B.
+Paths checked against official documentation on 2026-09-10.
