@@ -4,17 +4,21 @@
 A practical, portable collection for planning, implementing, reviewing and auditing
 software with AI agents. English instructions; respond in the user's language.
 
-[Deutsch](README.de.md) · [Install](INSTALL.md) · [Workflow](WORKFLOW.md) ·
-[Migration from v2](docs/migration-v3.md) · [Research and sources](docs/research/community-skills-2026-09-10.md)
+Version 3.1 restores the detailed engineering guidance from v2 and improves it
+through a documented comparison with community skills. Instruction coverage and
+useful additions drive the revision; shorter files are not the success criterion.
 
-## Choose the task, not a ceremony
+[Deutsch](README.de.md) · [Install](INSTALL.md) · [Workflow](WORKFLOW.md) ·
+[Migration from v2](docs/migration-v3.md) · [Community synthesis](docs/research/community-synthesis-v3.1.md) · [Instruction coverage](docs/coverage-v3.1.md)
+
+## Skills
 
 | Skill | Job | Default install |
 | --- | --- | --- |
 | [better-coding-plan](skills/better-coding-plan/SKILL.md) | Turn uncertain work into an executable plan with acceptance criteria | Core |
 | [better-coding-workflow](skills/better-coding-workflow/SKILL.md) | Implement, verify the changed behavior and inspect the final diff | Core |
 | [better-coding-review](skills/better-coding-review/SKILL.md) | Find actionable defects in a diff/PR or specified code, with evidence | Core |
-| [better-coding-audit](skills/better-coding-audit/SKILL.md) | Assess a repository and reconcile findings in repeat audits | Core |
+| [better-coding-audit](skills/better-coding-audit/SKILL.md) | Assess risks, technical debt and repair priorities; reconcile repeat audits | Core |
 | [better-coding-debug](skills/better-coding-debug/SKILL.md) | Diagnose uncertain failures and test explanations before patching | Optional |
 | [better-coding-frontend](skills/better-coding-frontend/SKILL.md) | Build/review UI using explicit props, states and existing design tokens | Optional |
 
@@ -63,9 +67,14 @@ Planning-only stays planning-only. A request to plan and implement continues
 through authorized work. Review/audit keep implementation unchanged unless fixes
 were also requested. Publishing, merging and deployment follow actual authorization.
 
-## What makes v3 practical
+## What v3.1 changes
 
-- Short entrypoints with nine references loaded only for relevant work.
+- Detailed architecture, security, correctness, test-quality and audit checklists
+  remain in the main skills; ten references add conditional examples and procedures.
+- Community ideas are mapped to concrete instructions, with adaptations explained.
+- Audits include technical-debt categories, effort/risk/compound effect, quick wins
+  and an ordered refactoring roadmap, plus stable IDs for repeat audits.
+- The artificial 800-word validation limit is removed. Size is reported, not graded.
 - Plans specify behavior, boundaries and checks without duplicating production code.
 - Testing follows risk: regression evidence for bugs, useful behavior tests for
   logic, proportionate checks for simple edits.
@@ -89,13 +98,13 @@ latency or defects.
     python scripts/validate_skills.py
     python -m unittest discover -s tests -v
 
-The validator checks YAML, names, metadata, local links, discoverable references
-and collection context budgets. Tests exercise selection, preservation, migration
+The validator checks YAML, names, metadata, local links and discoverable references.
+Word counts are informational. Tests exercise selection, preservation, migration
 and rollback. CI runs these checks on Linux and Windows; it does not run paid
 model evaluations.
 
 [Behavior exercises](evals/README.md) cover the six skills and include negative
-routing cases. [Recorded evaluation](docs/evaluation-v3.md) distinguishes checks
+routing cases. [Recorded evaluation](docs/evaluation-v3.1.md) distinguishes checks
 run from cases provided for later evaluation.
 
 Required project gates belong in CI or host policy. Skills guide decisions;
@@ -104,9 +113,9 @@ they cannot guarantee correctness or enforce access controls.
 ## License and provenance
 
 Apache-2.0, as declared by earlier versions; full text: [LICENSE](LICENSE).
-The v3 instructions are independently written. The
-[source report](docs/research/community-skills-2026-09-10.md) records ideas adopted,
-adapted or omitted. Upstream projects retain their own licenses.
+v3.1 develops the original v2 instructions and adds independently phrased community
+patterns. The [source comparison](docs/research/community-synthesis-v3.1.md) records
+retained, adopted and adapted ideas. Upstream projects retain their own licenses.
 
 Historical releases remain in Git and [CHANGELOG.md](CHANGELOG.md).
 The committed ZIP was removed because it could diverge from source; use GitHub's

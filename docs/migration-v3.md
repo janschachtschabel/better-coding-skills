@@ -1,4 +1,15 @@
-# Migration to v3
+# Migration to v3.1
+
+v3.1 corrects the over-compressed first v3 draft. The six substantive skills were
+rebuilt from v2 with detailed checklists and documented community additions.
+Existing v3 users update the same installed skills with --replace; use --profile all
+to update debug/frontend as well. There is no instruction-word budget.
+See [coverage](coverage-v3.1.md) and [community synthesis](research/community-synthesis-v3.1.md).
+
+The six-skill organization remains. A new workflow reference preserves unfamiliar
+project exploration, requested project-instruction setup and cross-artifact checks.
+Core security/test/audit requirements are in the main bodies, not hidden behind
+optional references. The v2-to-v3 structure changes below still apply.
 
 v3 simplifies the collection. Core command names stay the same.
 The default installer profile changes from ten skills to four.

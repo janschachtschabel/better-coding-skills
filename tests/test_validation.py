@@ -12,7 +12,7 @@ class ValidationTests(unittest.TestCase):
         self.path = Path(self.temp.name) / "example"
         self.path.mkdir()
         self.front = ('---\nname: example\ndescription: "Handle example tasks."\n'
-                      'metadata:\n  version: "3.0.0"\n  license: Apache-2.0\n---\n\n')
+                      'metadata:\n  version: "3.1.0"\n  license: Apache-2.0\n---\n\n')
 
     def write(self, body):
         (self.path / "SKILL.md").write_text(self.front + body, encoding="utf-8")

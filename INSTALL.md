@@ -102,6 +102,6 @@ local user installations if old skills still appear.
 ## Confirm availability
 
 Inspect your agent's skills list or mention $better-coding-plan in Codex,
-/better-coding-plan in Claude Code. Check the loaded version is 3.0.0.
+/better-coding-plan in Claude Code. Check the loaded version is 3.1.0.
 There is no activation banner. Refresh the picker or start a fresh session if
 its listing is stale.

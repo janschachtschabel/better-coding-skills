@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check this collection's metadata, self-contained references and context size."""
+"""Check collection metadata and references; report size without a content budget."""
 import argparse
 import re
 import sys
@@ -15,8 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from install import CORE, PREFIX, find_skills  # noqa: E402
 
-MAX_BODY_WORDS = 800
-MAX_DESCRIPTION_CHARS = 240
+MAX_DESCRIPTION_CHARS = 1024  # Agent Skills format limit, not an editorial target.
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -89,15 +88,15 @@ def validate_skill(path):
     elif len(description) > MAX_DESCRIPTION_CHARS:
         errors.append(f"{path.name}: description exceeds {MAX_DESCRIPTION_CHARS} characters")
     metadata = meta.get("metadata", {})
-    if not isinstance(metadata, dict) or metadata.get("version") != "3.0.0":
-        errors.append(f"{path.name}: expected collection version 3.0.0")
+    if not isinstance(metadata, dict) or metadata.get("version") != "3.1.0":
+        errors.append(f"{path.name}: expected collection version 3.1.0")
     if not isinstance(metadata, dict) or metadata.get("license") != "Apache-2.0":
         errors.append(f"{path.name}: missing collection license")
     if set(meta) - {"name", "description", "metadata", "license", "allowed-tools"}:
         errors.append(f"{path.name}: unsupported frontmatter keys")
     words = len(body.split())
-    if not body.strip() or words > MAX_BODY_WORDS:
-        errors.append(f"{path.name}: body empty or exceeds {MAX_BODY_WORDS} words")
+    if not body.strip():
+        errors.append(f"{path.name}: body must not be empty")
     if "[TODO:" in body:
         errors.append(f"{path.name}: unfinished scaffold placeholder")
     for document in path.rglob("*.md"):

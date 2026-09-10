@@ -1,0 +1,84 @@
+{
+  "checked_at": "2026-09-10",
+  "purpose": "Content comparison for correction v3.1; repository stars are not a quality measure",
+  "sources": [
+    {
+      "repository": "obra/superpowers",
+      "path": "skills/writing-plans/SKILL.md",
+      "blob_sha": "f74605bfa9af7a3fb7e4ad7f17750a86a9b0d728",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md"
+    },
+    {
+      "repository": "obra/superpowers",
+      "path": "skills/test-driven-development/SKILL.md",
+      "blob_sha": "4320d8879a639d0536c2239bb80c9d7257ad8947",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md"
+    },
+    {
+      "repository": "obra/superpowers",
+      "path": "skills/receiving-code-review/SKILL.md",
+      "blob_sha": "950da7b74bf6dbed6b8726d12ddadd65a9f5fda7",
+      "url": "https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md"
+    },
+    {
+      "repository": "mattpocock/skills",
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "blob_sha": "a578dd0a34ad0a8886abe7e7642b100106ba86d6",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
+    },
+    {
+      "repository": "DietrichGebert/ponytail",
+      "path": "skills/ponytail/SKILL.md",
+      "blob_sha": "02c0712c86277d49d18a77da3a2b825657bf02d1",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md"
+    },
+    {
+      "repository": "DietrichGebert/ponytail",
+      "path": "skills/ponytail-review/SKILL.md",
+      "blob_sha": "e137a855bd87119a4517895a1000a59b0999e1b8",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md"
+    },
+    {
+      "repository": "anthropics/skills",
+      "path": "skills/frontend-design/SKILL.md",
+      "blob_sha": "a5333457c414d20d625f307df945842c0952ecc3",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+    },
+    {
+      "repository": "anthropics/skills",
+      "path": "skills/mcp-builder/SKILL.md",
+      "blob_sha": "8a1a77a47d141967b246adb4da4f91037578ff7d",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md"
+    },
+    {
+      "repository": "vercel-labs/agent-skills",
+      "path": "skills/react-best-practices/SKILL.md",
+      "blob_sha": "237988de4a66dd8a71d30a2c24ebe1a86b58d04e",
+      "url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md"
+    },
+    {
+      "repository": "vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines/SKILL.md",
+      "blob_sha": "ceae92ab319216a68274168fba9b63b998b65997",
+      "url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md"
+    },
+    {
+      "repository": "vercel-labs/web-interface-guidelines",
+      "path": "command.md",
+      "blob_sha": "e1e8e3460db7c1440e34642c4f7b885185ca5366",
+      "url": "https://github.com/vercel-labs/web-interface-guidelines/blob/main/command.md"
+    },
+    {
+      "repository": "openai/skills",
+      "path": "skills/.curated/gh-fix-ci/SKILL.md",
+      "blob_sha": "76bdeb6a7bff93cbe924c0652f1fd7a3c3ffc46c",
+      "url": "https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/SKILL.md"
+    },
+    {
+      "repository": "lackeyjb/playwright-skill",
+      "path": "skills/playwright-skill/SKILL.md",
+      "blob_sha": "8e002881ae65ebfa13f61a99d50678622c0ae5bf",
+      "url": "https://github.com/lackeyjb/playwright-skill/blob/main/skills/playwright-skill/SKILL.md"
+    }
+  ]
+}

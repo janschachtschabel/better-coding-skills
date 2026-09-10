@@ -1,5 +1,11 @@
 # Community research and v3 design decisions
 
+Historical record of the initial v3 draft at commit
+58162e5aa370607b4f1665430eddf54534b75be6. Its instruction-size measurements and
+validation results describe that draft, not the current corrected skills.
+See the [v3.1 correction](community-synthesis-v3.1.md). The initial compression was not
+a sufficient measure of preserved instruction coverage or improved quality.
+
 Checked on **2026-09-10**. Repository baseline:
 ec5fa46bd3632c8e040b8160b1059f7acf47be31.
 

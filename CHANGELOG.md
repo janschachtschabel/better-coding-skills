@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.1.0 — 2026-09-10
+
+- Correct the initial v3 interpretation: restore detailed v2 engineering guidance
+  and improve it through an explicit community comparison, without a shortening target.
+- Restore architecture/nonfunctional planning, security/correctness/performance review,
+  deterministic behavior tests and mocking discipline in core skill bodies.
+- Restore twelve audit dimensions, technical-debt assessment, quick wins and a
+  dependency-aware repair roadmap; retain repeat-audit IDs and evidence checks.
+- Refine debug hypotheses, valid null guards, intermittent failures and incident handling.
+- Extend frontend contracts, accessibility/interaction checks and performance prioritization.
+- Preserve former orientation/setup duties in a conditional project-context reference.
+- Remove the 800-word quality gate; validate descriptions against the format limit.
+- Document retained/revised guidance, source-level community synthesis and scoped evaluations.
+
 All notable changes to this skill set are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/).

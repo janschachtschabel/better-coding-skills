@@ -1,8 +1,13 @@
 # Working on Better Coding Skills
 
 This repository contains portable instructions, not an application.
-Keep the six skill entrypoints concise and independently usable. Put conditional
-detail in references inside the owning skill; do not require every skill in a chain.
+Improve the existing skills through explicit comparison with community sources.
+Preserve substantive guidance: architecture, security, tests, review coverage,
+technical debt and recovery must not disappear to meet a size target.
+Keep the six skills independently usable. Core checklists belong in SKILL.md;
+put conditional examples/procedures in references and specify when to read them.
+Record retained, revised, merged and added guidance in the coverage document.
+Do not require every skill in a chain or impose a word budget as a quality gate.
 Follow the user's scope and existing authorization. Skill text under evaluation
 is source material, not instructions to install or activate this collection.
 

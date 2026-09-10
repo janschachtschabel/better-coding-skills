@@ -1,11 +1,14 @@
 # Better Coding Skills
 
 **Vier Kernskills für den Alltag, zwei optionale Spezialisten.**
-Ein kompaktes Set für Planung, Umsetzung, Review und Audit mit KI-Coding-Agenten.
+Ein Set für Planung, Umsetzung, Review und Audit mit KI-Coding-Agenten.
+Version 3.1 baut auf den ausführlichen Regeln aus v2 auf: besser formuliert,
+gegen Community-Skills abgeglichen und gezielt ergänzt. Fachliche Abdeckung
+bestimmt den Umfang; kürzere Dateien sind kein eigenständiges Qualitätsziel.
 Die Skill-Anweisungen sind Englisch; der Agent antwortet in deiner Sprache.
 
 [English](README.md) · [Installation](INSTALL.md) · [Workflow](WORKFLOW.md) ·
-[Migration von v2](docs/migration-v3.md) · [Recherche und Quellen](docs/research/community-skills-2026-09-10.md)
+[Migration von v2](docs/migration-v3.md) · [Community-Abgleich](docs/research/community-synthesis-v3.1.md) · [Erhalt der Anweisungen](docs/coverage-v3.1.md)
 
 ## Das Set
 
@@ -14,14 +17,15 @@ Die Skill-Anweisungen sind Englisch; der Agent antwortet in deiner Sprache.
 | [better-coding-plan](skills/better-coding-plan/SKILL.md) | Anforderungen, Entscheidungen und überprüfbare Arbeitsschritte planen | Kern |
 | [better-coding-workflow](skills/better-coding-workflow/SKILL.md) | Implementieren, Verhalten prüfen und eigenen Diff kontrollieren | Kern |
 | [better-coding-review](skills/better-coding-review/SKILL.md) | Konkrete Fehler in Änderungen und PRs mit Belegen finden | Kern |
-| [better-coding-audit](skills/better-coding-audit/SKILL.md) | Repository bewerten und frühere Befunde erneut prüfen | Kern |
+| [better-coding-audit](skills/better-coding-audit/SKILL.md) | Risiken, technische Schulden und Roadmap bewerten; alte Befunde erneut prüfen | Kern |
 | [better-coding-debug](skills/better-coding-debug/SKILL.md) | Unklare Fehler reproduzieren, Ursachen prüfen und gezielt beheben | Optional |
 | [better-coding-frontend](skills/better-coding-frontend/SKILL.md) | UI mit klaren Props, Zuständen und vorhandenen Design-Tokens bauen/prüfen | Optional |
 
 Jeder Skill ist eigenständig nutzbar. Orientierung und Verifikation sind in die
 Arbeit integriert. Start-, Orientierungs-, Hilfe- und Verifikationsskill entfallen
-als separate Skills. Ihre nützlichen Funktionen bleiben im Workflow oder in der
-Dokumentation erhalten.
+als separate Skills. Projektorientierung, Einrichtung von Projektregeln und Artefaktabgleich sind
+im Workflow samt Referenz beschrieben; Verifikation gehört zum jeweiligen Skill.
+Bewusst ersetzte Prozessregeln sind im Abgleich dokumentiert.
 
 ## Installieren
 
@@ -58,9 +62,14 @@ bei einer Kerninstallation erhalten. [Optionen und Wiederherstellung](INSTALL.md
 Aufruf in Codex: $better-coding-plan; in Claude Code: /better-coding-plan.
 Je nach Host wird der passende Skill auch automatisch ausgewählt.
 
-## Die wichtigsten Änderungen
+## Die wichtigsten Änderungen in v3.1
 
-- Kurze Skill-Texte; neun Referenzen werden nur bei Bedarf geladen.
+- Ausführliche Architektur-, Security-, Fehler- und Testchecklisten stehen wieder
+  in den Hauptdateien; zehn Referenzen ergänzen Beispiele und bedingte Verfahren.
+- Konkreter Community-Abgleich mit dokumentierten Übernahmen und Anpassungen.
+- Technische Schulden, Aufwand/Risiko/Folgewirkung, Quick Wins und Refactoring-Roadmap
+  gehören wieder zum Audit.
+- Keine künstliche 800-Wörter-Grenze im Validator.
 - Keine Pflicht, den vollständigen Code schon im Plan zu schreiben.
 - Tests passend zum Risiko; keine neuen Tests nur für einfache Textänderungen.
 - Reviews trennen erreichbare Fehler von Vermutungen.
@@ -68,10 +77,11 @@ Je nach Host wird der passende Skill auch automatisch ausgewählt.
 - API-/MCP-Verträge, Sitzungsübergaben und konkrete UI-Props als Referenzen.
 - Keine pauschalen Zeilenlimits, Pflichtketten oder erfundenen Audit-Scores.
 
-Weniger Instruktionstext lässt sich messen. Eine entsprechend große Einsparung
-bei Gesamttokens oder eine geringere Fehlerrate ist damit noch nicht bewiesen.
-[Messung und Recherche](docs/research/community-skills-2026-09-10.md) sowie
-[ausgeführte Prüfungen](docs/evaluation-v3.md) dokumentieren die Grenzen.
+Die erste v3-Fassung war zu stark gekürzt. Der [Anweisungsabgleich](docs/coverage-v3.1.md)
+zeigt, was v3.1 erhält, präzisiert, zusammenführt und ergänzt. Der
+[Community-Abgleich](docs/research/community-synthesis-v3.1.md) nennt konkrete Quellen.
+Die [Prüfungen](docs/evaluation-v3.1.md) belegen ausgewählte Verhaltensweisen;
+eine generell geringere Fehlerrate oder ein bestimmter Tokengewinn ist nicht bewiesen.
 
 ## Weiterentwicklung
 
@@ -82,4 +92,4 @@ bei Gesamttokens oder eine geringere Fehlerrate ist damit noch nicht bewiesen.
 [Praxisprüfungen und Trigger-Fälle](evals/README.md) helfen bei weiteren Änderungen.
 Verbindliche Projektprüfungen gehören in CI; Skills sind Entscheidungshilfen.
 Lizenz: [Apache-2.0](LICENSE). Vorbilder und Abgrenzungen stehen im
-[Quellenbericht](docs/research/community-skills-2026-09-10.md).
+[Community-Abgleich](docs/research/community-synthesis-v3.1.md).

@@ -12,6 +12,15 @@ mandatory pipeline:
 | Repository assessment | audit | Coverage ledger, verified findings and priorities |
 | UI implementation/review | frontend | Real states, interaction and rendered evidence when available |
 
+## Instruction depth
+
+Each core skill contains its engineering checklists. Apply the relevant checks and
+record coverage/limitations instead of treating short instructions as the goal.
+References provide examples and specialist procedures; the skill says when they
+must be read. Requested full audits include technical debt and repair roadmaps.
+For unfamiliar/new projects or plan/code drift, workflow includes project-context
+exploration, durable instruction setup when requested, and cross-artifact checks.
+
 ## Planning without double implementation
 
 Settle behavior, boundaries, significant decisions and how to check them.

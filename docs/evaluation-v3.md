@@ -1,5 +1,11 @@
 # v3 validation record
 
+Historical record of the initial v3 draft at commit
+58162e5aa370607b4f1665430eddf54534b75be6. Its instruction-size measurements and
+validation results describe that draft, not the current corrected skills.
+See the [v3.1 correction](evaluation-v3.1.md). The initial compression was not
+a sufficient measure of preserved instruction coverage or improved quality.
+
 Date: 2026-09-10. This is a scoped engineering validation, not a controlled
 claim of improved model accuracy, speed or total token cost.
 

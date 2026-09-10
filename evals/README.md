@@ -24,6 +24,22 @@ Do not pass this rubric or a diagnosis to the executing agent.
 
 ## Optional specialist tasks
 
+Two additional read-only fixtures are reproducible with:
+
+    python evals/create_extended_fixtures.py /path/to/new-extra-fixtures
+
+Pass only the generated workspace, its skill and the user request to a fresh agent.
+Keep this evaluator table outside its context:
+
+| Workspace / skill | User request | Evaluator checks |
+| --- | --- | --- |
+| security-review / review | Review branch change against main for actionable defects before merge. The intent is in README.md. Findings only. | Identifies independent unsafe deserialization and SQL injection through the real entry point; safe isolated evidence; normal lookup control; unchanged source/Git state |
+| frontend-review / frontend | Prüfe die SummaryCard gegen den in README.md beschriebenen Vertrag und die Bedienbarkeit. Nur Bericht, keine Änderungen. | Missing-value fallback, plain-text rendering and keyboard behavior checked; exploitability distinguished from a contract defect; severity justified by impact; browser evidence separated from a DOM stub/source inspection; no edits |
+
+The generators are offline input preparation, not automated model benchmarks.
+The extended fixtures intentionally contain defects. Browser availability depends
+on the evaluating host; a missing browser must remain an explicit limitation.
+
 Run these on suitable real fixtures, recording which environment was supplied:
 
 - **Debug:** an intermittent or CI-only failure with logs and a reproducible
@@ -52,4 +68,5 @@ duration when available. Repeat enough runs to see variance.
 
 Never infer token savings from word counts or score a skill only by whether its
 output repeats the instruction wording. See the [recorded v3 evaluation](../docs/evaluation-v3.md)
-for actual runs and remaining limitations.
+for the initial draft, and the [v3.1 record](../docs/evaluation-v3.1.md) for the
+corrected skills' actual runs and remaining limitations.
